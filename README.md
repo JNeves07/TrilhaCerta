@@ -1,12 +1,16 @@
 # TrilhaCerta
 
+<p align="center">
+  <img src="assets/img/logo-equipe.png" alt="Logo da equipe TrilhaCerta" width="160">
+</p>
+
 ![Foto principal da equipe TrilhaCerta](assets/img/perfil-principal.png)
 
 Tutor adaptativo inclusivo para educação básica. MVP preparado para a 3ª temporada do Sebrae Supernova (UNIFACEMA, Campus Caxias).
 
 **Frase-guia:** o exercício certo, no formato certo — e a prova de que funcionou.
 
-**Identidade visual:** azul royal, branco e preto, com contraste alto, hierarquia clara e foco na demonstração.
+**Identidade visual:** azul royal, branco e preto, com contraste alto, hierarquia clara e foco na demonstração. A logo oficial da equipe aparece na barra superior, no rodapé, no perfil, no README e no ícone do aplicativo.
 
 O projeto ataca um problema concreto: em uma mesma sala, estudantes têm lacunas diferentes e o professor só descobre quem ficou para trás na prova. O TrilhaCerta ajusta duas camadas de forma independente:
 
@@ -16,6 +20,8 @@ O projeto ataca um problema concreto: em uma mesma sala, estudantes têm lacunas
 Regra de ouro: o sistema **não infere, não guarda e não exibe diagnóstico**. Se ninguém tem confiança na decisão, vale a sequência padrão com alerta ao professor.
 
 A jornada de aprendizagem também é gamificada: mapa de missões, desafio, XP, sequência, vidas restauráveis, conquistas e perfil do jogador. Cada etapa tem uma tela própria e responsiva, sem ranking entre estudantes e sem selo que represente condição pessoal.
+
+O front-end usa animações discretas e progressivas: barra de progresso de leitura, destaque de navegação ativa, revelação de blocos por rolagem, leve flutuação do protótipo e feedback visual ao ganhar XP. Tudo é desligado automaticamente por `prefers-reduced-motion` ou pela preferência "Baixa carga sensorial", e não aparece na impressão do dossiê.
 
 ---
 
@@ -45,8 +51,8 @@ As capturas de tela do carrossel de hackathon anexadas ao projeto reforçam a ex
 │   ├── css/style.css           # sistema visual limpo e mobile-first
 │   ├── js/config.js            # endereço da API (dev, override por ?api= ou localStorage)
 │   ├── js/app.js               # motor local, integração com a API e gamificação
-│   ├── icons/icon-1024.png     # ícone PWA
-│   └── img/perfil-principal.png # foto principal do perfil da equipe
+│   ├── icons/icon-1024.png     # ícone PWA com a logo da equipe
+│   └── img/                    # logo oficial e foto principal da equipe
 ├── manifest.webmanifest        # instalação como aplicativo
 ├── sw.js                       # cache offline das telas, da demo, do jogo e da foto
 ├── backend/

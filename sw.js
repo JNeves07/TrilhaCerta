@@ -1,6 +1,6 @@
 /* Service worker do TrilhaCerta — prioriza funcionamento offline,
    mas busca a versão mais recente dos arquivos quando há rede. */
-var CACHE = "trilhacerta-v3";
+var CACHE = "trilhacerta-v4";
 var ESTATICOS = [
   "./",
   "./index.html",
@@ -8,6 +8,7 @@ var ESTATICOS = [
   "./assets/js/config.js",
   "./assets/js/app.js",
   "./assets/icons/icon-1024.png",
+  "./assets/img/logo-equipe.png",
   "./assets/img/perfil-principal.png",
   "./manifest.webmanifest"
 ];

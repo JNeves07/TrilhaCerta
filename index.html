@@ -15,12 +15,13 @@
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"><span></span></div>
 
 <header class="topbar" id="topbar">
   <div class="wrap topbar-inner">
     <a class="brand" href="#inicio" aria-label="TrilhaCerta, início">
       <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 32 32" fill="none"><path d="M6 25V7l10 10L26 7v18" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <img src="assets/img/logo-equipe.png" alt="" width="40" height="40">
       </span>
       <span class="brand-text">TrilhaCerta<small>Supernova · 3ª temporada</small></span>
     </a>
@@ -31,7 +32,8 @@
       <a href="#painel">Painel</a>
       <a href="#evidencias">Evidências</a>
       <a href="#negocio">Negócio</a>
-      <a href="#pitch">Pitch</a>
+      <a href="#pitch">Apresentação</a>
+      <a href="#perfil">Equipe</a>
     </nav>
     <div class="top-actions">
       <span class="status-pill"><span class="dot"></span>MVP em execução</span>
@@ -49,7 +51,8 @@
     <a href="#painel">Painel do professor</a>
     <a href="#evidencias">Evidências</a>
     <a href="#negocio">Modelo de negócio</a>
-    <a href="#pitch">Pitch</a>
+    <a href="#pitch">Apresentação</a>
+    <a href="#perfil">Equipe</a>
   </nav>
 </header>
 
@@ -227,13 +230,13 @@
       </div>
       <div class="game-shell">
         <aside class="game-rail" role="tablist" aria-label="Telas do jogo">
-          <button type="button" class="game-tab active" data-game-screen="mapa" role="tab" aria-selected="true"><span class="game-tab-num">01</span><span><b>Mapa</b><small>Escolha a missão</small></span></button>
-          <button type="button" class="game-tab" data-game-screen="desafio" role="tab" aria-selected="false"><span class="game-tab-num">02</span><span><b>Desafio</b><small>Responda e ganhe XP</small></span></button>
-          <button type="button" class="game-tab" data-game-screen="recompensas" role="tab" aria-selected="false"><span class="game-tab-num">03</span><span><b>Conquistas</b><small>Veja seu progresso</small></span></button>
-          <button type="button" class="game-tab" data-game-screen="perfil" role="tab" aria-selected="false"><span class="game-tab-num">04</span><span><b>Perfil</b><small>Preferências e foto</small></span></button>
+          <button type="button" class="game-tab active" id="tab-mapa" data-game-screen="mapa" role="tab" aria-controls="game-mapa" aria-selected="true"><span class="game-tab-num">01</span><span><b>Mapa</b><small>Escolha a missão</small></span></button>
+          <button type="button" class="game-tab" id="tab-desafio" data-game-screen="desafio" role="tab" aria-controls="game-desafio" aria-selected="false"><span class="game-tab-num">02</span><span><b>Desafio</b><small>Responda e ganhe XP</small></span></button>
+          <button type="button" class="game-tab" id="tab-recompensas" data-game-screen="recompensas" role="tab" aria-controls="game-recompensas" aria-selected="false"><span class="game-tab-num">03</span><span><b>Conquistas</b><small>Veja seu progresso</small></span></button>
+          <button type="button" class="game-tab" id="tab-perfil" data-game-screen="perfil" role="tab" aria-controls="game-perfil" aria-selected="false"><span class="game-tab-num">04</span><span><b>Perfil</b><small>Preferências e foto</small></span></button>
         </aside>
         <div class="game-stage">
-          <div class="game-screen" id="game-mapa" role="tabpanel" aria-label="Mapa de missões">
+          <div class="game-screen" id="game-mapa" role="tabpanel" aria-labelledby="tab-mapa" aria-label="Mapa de missões">
             <div class="game-topline">
               <div><h3>Mapa de missões</h3><p class="muted small">Quatro trilhas de frações. Avance no seu ritmo, sem relógio.</p></div>
               <span class="game-chip" id="game-xp-mapa">0 XP</span>
@@ -241,7 +244,7 @@
             <div class="game-map-grid" id="game-map-list"></div>
           </div>
 
-          <div class="game-screen" id="game-desafio" role="tabpanel" aria-label="Desafio" hidden>
+          <div class="game-screen" id="game-desafio" role="tabpanel" aria-labelledby="tab-desafio" aria-label="Desafio" hidden>
             <div class="game-topline">
               <div><h3>Desafio ativo</h3><p class="muted small" id="game-skill">Comparar frações</p></div>
               <div class="game-stats">
@@ -262,7 +265,7 @@
             <div class="game-nav-row"><button type="button" class="btn btn-ghost btn-sm" data-game-screen="mapa">Voltar ao mapa</button></div>
           </div>
 
-          <div class="game-screen" id="game-recompensas" role="tabpanel" aria-label="Conquistas" hidden>
+          <div class="game-screen" id="game-recompensas" role="tabpanel" aria-labelledby="tab-recompensas" aria-label="Conquistas" hidden>
             <div class="game-topline">
               <div><h3>Conquistas</h3><p class="muted small">Cada selo reconhece uma ação real dentro da jornada.</p></div>
               <span class="game-chip" id="game-chip-conquistas">0/6</span>
@@ -271,9 +274,9 @@
             <p class="source-note">Não há ranking entre estudantes e nenhum selo representa diagnóstico. A competição é com a própria trilha.</p>
           </div>
 
-          <div class="game-screen" id="game-perfil" role="tabpanel" aria-label="Perfil do jogador" hidden>
+          <div class="game-screen" id="game-perfil" role="tabpanel" aria-labelledby="tab-perfil" aria-label="Perfil do jogador" hidden>
             <div class="game-profile">
-              <img src="assets/img/perfil-principal.png" alt="Foto principal do perfil TrilhaCerta">
+              <img src="assets/img/perfil-principal.png" alt="Foto principal da equipe TrilhaCerta" width="738" height="1600" loading="lazy">
               <div>
                 <h3>Perfil do jogador</h3>
                 <label class="field-label" for="game-student">Estudante simulado</label>
@@ -437,10 +440,14 @@
   <section class="section section-tint" id="perfil" aria-labelledby="perfil-title">
     <div class="wrap perfil-grid">
       <div class="perfil-media">
-        <img class="perfil-foto" src="assets/img/perfil-principal.png" alt="Foto principal da equipe TrilhaCerta">
+        <img class="perfil-foto" src="assets/img/perfil-principal.png" alt="Foto principal da equipe TrilhaCerta" width="738" height="1600" loading="lazy">
         <span class="perfil-legend">Sebrae Supernova · 3ª temporada</span>
       </div>
       <div class="perfil-copy">
+        <div class="perfil-logo">
+          <img src="assets/img/logo-equipe.png" alt="Logo da equipe TrilhaCerta" width="72" height="72" loading="lazy">
+          <span><b>TrilhaCerta</b><small>Equipe Supernova · UNIFACEMA</small></span>
+        </div>
         <p class="eyebrow">Perfil da equipe</p>
         <h2 id="perfil-title">As pessoas por trás do exercício certo</h2>
         <p>Somos uma equipe focada em transformar uma dificuldade real da sala de aula em um produto que dá para usar, medir e melhorar. Preferimos demonstrar a prometer.</p>
@@ -457,9 +464,12 @@
 
 <footer class="footer">
   <div class="wrap footer-inner">
-    <div>
-      <b>TrilhaCerta</b>
-      <p>Tutor adaptativo inclusivo · MVP para a 3ª temporada do Sebrae Supernova.</p>
+    <div class="footer-brand">
+      <img src="assets/img/logo-equipe.png" alt="" width="48" height="48" loading="lazy">
+      <div>
+        <b>TrilhaCerta</b>
+        <p>Tutor adaptativo inclusivo · MVP para a 3ª temporada do Sebrae Supernova.</p>
+      </div>
     </div>
     <nav aria-label="Links do projeto">
       <a href="https://github.com/JNeves07/TrilhaCerta" target="_blank" rel="noopener">Código no GitHub</a>
@@ -469,6 +479,11 @@
     <p class="footer-note">Simulações são transparentes e não substituem validação com estudantes reais.</p>
   </div>
 </footer>
+
+<button type="button" class="back-to-top" id="back-to-top" aria-label="Voltar ao topo">
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 14 6-6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span>Topo</span>
+</button>
 
 <nav class="bottom-nav" aria-label="Navegação rápida">
   <a href="#inicio"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 11 8-7 8 7v9H4z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span>Início</span></a>

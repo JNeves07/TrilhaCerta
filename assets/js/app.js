@@ -18,6 +18,15 @@
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
   var pct = function (v) { return Math.round(v * 100) + "%"; };
   var fmt = function (v) { return (Math.round(v * 100) / 100).toFixed(2).replace(".", ","); };
+  var movimentoReduzido = function () {
+    return !!state.prefs.baixa || !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  };
+  var destacar = function (el) {
+    if (!el || movimentoReduzido()) return;
+    el.classList.remove("value-pop");
+    void el.offsetWidth;
+    el.classList.add("value-pop");
+  };
 
   /* ---------------- Dados locais (espelho da API) ---------------- */
   var SKILLS = [
@@ -95,6 +104,7 @@
     remoto: false,
     game: novoJogo()
   };
+  var ultimoXP = null;
 
   function salvar() {
     try {
@@ -304,6 +314,15 @@
   }
 
   /* ---------------- Navegação ---------------- */
+  function marcarNavegacao(id) {
+    $$(".nav-desktop a, .nav-mobile a, .bottom-nav a").forEach(function (a) {
+      var atual = a.getAttribute("href") === "#" + id;
+      if (atual) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+      if (a.closest(".bottom-nav")) a.classList.toggle("active", atual);
+    });
+  }
+
   function initNav() {
     var btn = $("#menu-btn"), menu = $("#nav-mobile");
     btn.addEventListener("click", function () {
@@ -313,21 +332,73 @@
       menu.hidden = aberto;
     });
     $$("#nav-mobile a").forEach(function (a) {
-      a.addEventListener("click", function () { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); });
+      a.addEventListener("click", function () { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-label", "Abrir menu"); });
     });
 
-    var links = $$(".bottom-nav a");
     var secs = ["inicio", "demo", "jogo", "painel", "evidencias", "perfil"];
+    marcarNavegacao("inicio");
     if ("IntersectionObserver" in window) {
       var obs = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
-          if (!e.isIntersecting) return;
-          links.forEach(function (a) {
-            a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id);
-          });
+          if (e.isIntersecting) marcarNavegacao(e.target.id);
         });
       }, { rootMargin: "-45% 0px -50% 0px" });
       secs.forEach(function (id) { var s = document.getElementById(id); if (s) obs.observe(s); });
+    }
+  }
+
+  /* ---------------- Efeitos de interface ---------------- */
+  function initEffects() {
+    var body = document.body;
+    body.classList.add("js-effects");
+    var barra = $("#scroll-progress span");
+    var topo = $("#back-to-top");
+    var topbar = $("#topbar");
+
+    function sincronizarMovimento() {
+      body.classList.toggle("motion-reduced", movimentoReduzido());
+    }
+    sincronizarMovimento();
+    if (window.matchMedia) {
+      var consulta = window.matchMedia("(prefers-reduced-motion: reduce)");
+      if (consulta.addEventListener) consulta.addEventListener("change", sincronizarMovimento);
+    }
+
+    function atualizarScroll() {
+      var maximo = document.documentElement.scrollHeight - window.innerHeight;
+      var valor = maximo > 0 ? clamp(window.scrollY / maximo, 0, 1) : 0;
+      if (barra) barra.style.transform = "scaleX(" + valor.toFixed(3) + ")";
+      if (topbar) topbar.classList.toggle("scrolled", window.scrollY > 12);
+      if (topo) topo.classList.toggle("visible", window.scrollY > 600);
+    }
+    window.addEventListener("scroll", atualizarScroll, { passive: true });
+    window.addEventListener("resize", atualizarScroll);
+    atualizarScroll();
+
+    if (topo) {
+      topo.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: movimentoReduzido() ? "auto" : "smooth" });
+      });
+    }
+
+    var alvos = $$(".section-head, .hero-copy > *, .problem-strip, .layer-card, .pillar, .card, .perfil-media, .perfil-copy");
+    alvos.forEach(function (el, i) {
+      if (movimentoReduzido() || !("IntersectionObserver" in window)) {
+        el.classList.add("is-visible");
+        return;
+      }
+      el.classList.add("reveal");
+      el.setAttribute("data-delay", String(i % 4 + 1));
+    });
+    if (!movimentoReduzido() && "IntersectionObserver" in window) {
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          e.target.classList.add("is-visible");
+          obs.unobserve(e.target);
+        });
+      }, { rootMargin: "0px 0px -6% 0px", threshold: 0.05 });
+      alvos.forEach(function (el) { obs.observe(el); });
     }
   }
 
@@ -607,12 +678,19 @@
     $("#teacher-rows").innerHTML = alunos.map(function (a) {
       var sinal = a.inc > LIMIAR && a.p < 0.5 ? "Atenção" : a.inc > LIMIAR ? "Observar" : "Estável";
       var cls = sinal === "Atenção" ? "warn" : sinal === "Observar" ? "info" : "good";
-      return '<tr data-id="' + a.id + '" class="' + (state.selecionado === a.id ? "selected" : "") + '"><td><b>' + esc(a.nome) + "</b></td><td>" + pct(a.acertos) + "</td><td>" + pct(a.p) + "</td><td>" + pct(a.inc) + '</td><td><span class="chip ' + cls + '">' + sinal + "</span></td><td>" + esc(a.prefs.join(", ") || "padrão") + "</td></tr>";
+      var selecionada = state.selecionado === a.id;
+      return '<tr data-id="' + a.id + '" tabindex="0" role="button" aria-label="Ver detalhes de ' + esc(a.nome) + '" aria-pressed="' + selecionada + '" class="' + (selecionada ? "selected" : "") + '"><td><b>' + esc(a.nome) + "</b></td><td>" + pct(a.acertos) + "</td><td>" + pct(a.p) + "</td><td>" + pct(a.inc) + '</td><td><span class="chip ' + cls + '">' + sinal + "</span></td><td>" + esc(a.prefs.join(", ") || "padrão") + "</td></tr>";
     }).join("");
     $$("#teacher-rows tr").forEach(function (tr) {
-      tr.addEventListener("click", function () {
+      function selecionar() {
         state.selecionado = Number(tr.getAttribute("data-id"));
         RenderPainel();
+      }
+      tr.addEventListener("click", selecionar);
+      tr.addEventListener("keydown", function (e) {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        e.preventDefault();
+        selecionar();
       });
     });
 
@@ -851,6 +929,11 @@
     RenderDesafioJogo();
     RenderRecompensasJogo();
     RenderPerfilJogo();
+    if (ultimoXP !== null && ultimoXP !== state.game.xp) {
+      destacar($("#game-stat-xp"));
+      destacar($("#game-xp-mapa"));
+    }
+    ultimoXP = state.game.xp;
   }
 
   /* ---------------- Configuração dos controles ---------------- */
@@ -861,6 +944,7 @@
       el.checked = !!state.prefs[ids[id]];
       el.addEventListener("change", function () {
         state.prefs[ids[id]] = el.checked;
+        document.body.classList.toggle("motion-reduced", movimentoReduzido());
         salvar();
         RenderDemo();
         RenderJogo();
@@ -942,6 +1026,7 @@
   /* ---------------- Inicialização ---------------- */
   carregar();
   initNav();
+  initEffects();
   initControles();
   var btnImprimir = document.getElementById("print-btn");
   if (btnImprimir) btnImprimir.addEventListener("click", function () { window.print(); });

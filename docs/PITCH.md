@@ -24,7 +24,7 @@ A demonstração roda sem serviços pagos. A receita hipotética é assinatura p
 
 ## Jogo de aprendizagem
 
-A jornada gamificada fica em quatro telas responsivas: **Mapa** (missões por habilidade), **Desafio** (pergunta, XP, sequência e vidas), **Conquistas** (selos por ações reais) e **Perfil** (foto principal, preferências reversíveis e progresso). As telas funcionam de forma independente no desktop e no celular. Não há ranking entre estudantes nem selo que represente diagnóstico.
+A jornada gamificada fica em quatro telas responsivas: **Mapa** (missões por habilidade), **Desafio** (pergunta, XP, sequência e vidas), **Conquistas** (selos por ações reais) e **Perfil** (foto principal, preferências reversíveis e progresso). As telas funcionam de forma independente no desktop e no celular. A logo oficial da equipe identifica a barra superior, o rodapé e o perfil; animações curtas mostram progresso de leitura, seção ativa e ganho de XP, sem atrapalhar a leitura. Não há ranking entre estudantes nem selo que represente diagnóstico.
 
 ## Print vencedor
 
