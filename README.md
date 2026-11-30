@@ -4,6 +4,8 @@ Tutor adaptativo inclusivo para educação básica. MVP preparado para a 3ª tem
 
 **Frase-guia:** o exercício certo, no formato certo — e a prova de que funcionou.
 
+**Identidade visual:** azul royal, branco e preto, com contraste alto, hierarquia clara e foco na demonstração.
+
 O projeto ataca um problema concreto: em uma mesma sala, estudantes têm lacunas diferentes e o professor só descobre quem ficou para trás na prova. O TrilhaCerta ajusta duas camadas de forma independente:
 
 1. **O que estudar:** rastreamento de conhecimento escolhe a próxima habilidade; se o modelo estiver incerto, entra um modelo mais robusto e o professor é avisado.

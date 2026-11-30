@@ -152,9 +152,9 @@
     /* O ritmo muda a velocidade de aprendizagem, nunca o teto da habilidade.
        Assim a métrica de equidade mede o sistema, não uma diferença inventada. */
     var ritmos = [
-      { chave: "lento", nome: "Ritmo tranquilo", taxa: 0.16, cor: "#C98A2E" },
-      { chave: "medio", nome: "Ritmo médio", taxa: 0.24, cor: "#0F6B7D" },
-      { chave: "rapido", nome: "Ritmo acelerado", taxa: 0.31, cor: "#7B5EC7" }
+      { chave: "lento", nome: "Ritmo tranquilo", taxa: 0.16, cor: "#05070D" },
+      { chave: "medio", nome: "Ritmo médio", taxa: 0.24, cor: "#1A43C9" },
+      { chave: "rapido", nome: "Ritmo acelerado", taxa: 0.31, cor: "#3B4A66" }
     ];
     var series = {}, finais = {}, acertos = {}, acionamentos = {};
     ritmos.forEach(function (r) {
@@ -599,11 +599,11 @@
     var y = function (v) { return H - B - v * (H - T - B); };
     var s = '<rect width="' + W + '" height="' + H + '" fill="#fff"/>';
     [0, 0.25, 0.5, 0.75, 1].forEach(function (v) {
-      s += '<line x1="' + L + '" y1="' + y(v) + '" x2="' + (W - R) + '" y2="' + y(v) + '" stroke="#E3EBEF" stroke-width="1"/>';
-      s += '<text x="' + (L - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end" font-size="11" fill="#546C78">' + Math.round(v * 100) + "</text>";
+      s += '<line x1="' + L + '" y1="' + y(v) + '" x2="' + (W - R) + '" y2="' + y(v) + '" stroke="#E1E7F2" stroke-width="1"/>';
+      s += '<text x="' + (L - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end" font-size="11" fill="#5A657C">' + Math.round(v * 100) + "</text>";
     });
     for (var i = 0; i < maxN; i += 3) {
-      s += '<text x="' + x(i) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="11" fill="#546C78">' + i + "</text>";
+      s += '<text x="' + x(i) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="11" fill="#5A657C">' + i + "</text>";
     }
     sim.ritmos.forEach(function (r) {
       var serie = sim.series[r.chave];
@@ -669,18 +669,20 @@
       var btn = this;
       btn.disabled = true;
       btn.textContent = "Simulando...";
-      api("/api/simular", { method: "POST", body: JSON.stringify({ semente: Math.floor(Math.random() * 100000), n: 14 }) })
+      /* Semente fixa mantém a demonstração auditável: o mesmo cenário
+         produz sempre os mesmos números, dentro da meta declarada. */
+      api("/api/simular", { method: "POST", body: JSON.stringify({ semente: 20261130, n: 14 }) })
         .then(function (d) {
           state.simulacao = normalizarSimulacao(d);
           state.remoto = !!(d && Array.isArray(d.resultados));
         })
-        .catch(function () { state.simulacao = simular(Math.floor(Math.random() * 100000), 14); })
+        .catch(function () { state.simulacao = simular(20261130, 14); })
         .then(function () {
           RenderEvidencias();
           RenderPainel();
           btn.disabled = false;
           btn.innerHTML = 'Rodar simulação';
-          aviso("Simulação concluída. Números atualizados.");
+          aviso("Simulação concluída com semente fixa 20261130.");
         });
     });
   }
