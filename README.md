@@ -28,7 +28,7 @@ Lição extraída: **inclusão + IA + evidência auditável** é território pre
 | Tutor de IA e trilhas personalizadas | BKT com roteamento por incerteza, comparado a modelo robusto |
 | Solução para escolas | Offline e SMS para internet fraca, sem exigir smartphone novo |
 
-As capturas de tela do carrossel de hackathon anexadas ao projeto reforçam a execução: *"judges reward products, not big ideas"*, diagrama antes do código, timebox de MVP, submissão uma hora antes e demo real com respostas ensaiadas. A página inicial já incorpora esses princípios no roteiro de pitch.
+As capturas de tela do carrossel de hackathon anexadas ao projeto reforçam a execução: *"judges reward products, not big ideas"*, diagrama antes do código, timebox de MVP, submissão uma hora antes e demo real verificável. A página inicial já incorpora esses princípios na apresentação.
 
 ---
 
@@ -146,7 +146,7 @@ Leia `docs/VALIDACAO.md` para o plano de entrevistas, a métrica única e as ref
 
 ## Print vencedor
 
-A seção **Pitch** da página (`#pitch`) é o resumo executivo: roteiro cronometrado de 3 minutos, perguntas que a banca faz e colunas "faça / evite". O **Canvas** (`#negocio`) traz os nove blocos, e **Evidências** (`#evidencias`) mostra a comparação de modelos e a diferença de domínio entre ritmos. Use o navegador em tela cheia para apresentar; o layout imprime bem em A4 paisagem.
+A seção **Pitch** da página (`#pitch`) é o resumo executivo: produto em funcionamento, métrica verificável e perguntas objetivas. O **Canvas** (`#negocio`) traz os nove blocos, e **Evidências** (`#evidencias`) mostra a comparação de modelos e a diferença de domínio entre ritmos. Use o navegador em tela cheia para apresentar; o layout imprime bem em A4 paisagem.
 
 ---
 
