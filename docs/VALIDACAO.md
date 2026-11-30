@@ -21,6 +21,7 @@ Registrar as respostas antes de ajustar preço ou promessa de impacto. As três 
 - Preferências de apresentação são tratadas como dados sensíveis pela LGPD 13.709/2018.
 - O gerador de perguntas sugere, mas quem aprova é o professor. Gabarito e habilidade não mudam.
 - Toda adaptação pode ser desfeita e nunca pode reduzir o acesso ao conteúdo.
+- A gamificação (XP, sequência, vidas e selos) registra engajamento na demonstração. Não é evidência de aprendizagem, não gera diagnóstico e não cria ranking entre estudantes.
 
 ## Base técnica e científica
 

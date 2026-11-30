@@ -1,7 +1,7 @@
 {
   "name": "TrilhaCerta — tutor adaptativo inclusivo",
   "short_name": "TrilhaCerta",
-  "description": "Exercício certo, no formato certo. Funciona offline e por SMS, com roteamento por incerteza e equidade auditável.",
+  "description": "Exercício certo, no formato certo. Jogo de missões com XP e conquistas, offline e por SMS, com roteamento por incerteza e equidade auditável.",
   "lang": "pt-BR",
   "start_url": "./index.html",
   "scope": "./",

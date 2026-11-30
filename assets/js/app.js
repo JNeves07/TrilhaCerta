@@ -69,6 +69,21 @@
   ];
 
   /* ---------------- Estado ---------------- */
+  function novoJogo() {
+    return {
+      screen: "mapa",
+      xp: 0,
+      combo: 0,
+      melhorCombo: 0,
+      vidas: 3,
+      respondidas: 0,
+      acertos: 0,
+      dicas: 0,
+      pausas: 0,
+      porSkill: { comparar: 0, somar: 0, simplificar: 0, problemas: 0 }
+    };
+  }
+
   var state = {
     student: 0,
     prefs: { ritmo: true, passos: true, lingua: false, baixa: false, voz: false, visual: true },
@@ -77,14 +92,15 @@
     logs: [],
     selecionado: null,
     simulacao: null,
-    remoto: false
+    remoto: false,
+    game: novoJogo()
   };
 
   function salvar() {
     try {
       localStorage.setItem("tc-estado", JSON.stringify({
         student: state.student, prefs: state.prefs,
-        session: state.session, logs: state.logs.slice(-20)
+        session: state.session, logs: state.logs.slice(-20), game: state.game
       }));
     } catch (e) { /* armazenamento pode estar indisponível */ }
   }
@@ -99,6 +115,16 @@
       });
       if (salvo.session && salvo.session.qid) state.session = salvo.session;
       if (Array.isArray(salvo.logs)) state.logs = salvo.logs;
+      if (salvo.game) {
+        var g = state.game;
+        ["xp", "combo", "melhorCombo", "vidas", "respondidas", "acertos", "dicas", "pausas"].forEach(function (k) {
+          if (typeof salvo.game[k] === "number") g[k] = Math.max(0, salvo.game[k]);
+        });
+        if (salvo.game.porSkill) SKILLS.forEach(function (s) {
+          if (typeof salvo.game.porSkill[s.id] === "number") g.porSkill[s.id] = Math.max(0, salvo.game.porSkill[s.id]);
+        });
+        if (["mapa", "desafio", "recompensas", "perfil"].indexOf(salvo.game.screen) >= 0) g.screen = salvo.game.screen;
+      }
     } catch (e) { /* ignora estado corrompido */ }
   }
 
@@ -291,7 +317,7 @@
     });
 
     var links = $$(".bottom-nav a");
-    var secs = ["inicio", "demo", "painel", "evidencias"];
+    var secs = ["inicio", "demo", "jogo", "painel", "evidencias", "perfil"];
     if ("IntersectionObserver" in window) {
       var obs = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
@@ -322,6 +348,7 @@
       log: []
     };
     state.logs = [];
+    state.game = novoJogo();
     salvar();
   }
 
@@ -347,7 +374,7 @@
     $("#demo-name").textContent = aluno.nome;
     $("#demo-avatar").textContent = aluno.nome.slice(0, 2).toUpperCase();
     $("#demo-context").textContent = "6º ano · Matemática · " + aluno.ritmo;
-    $("#demo-xp").textContent = (240 + s.n * 10) + " XP";
+    $("#demo-xp").textContent = (240 + state.game.xp) + " XP";
     var sk = SKILLS.filter(function (x) { return x.id === q.skill; })[0];
     $("#skill-name").textContent = sk ? sk.nome : q.skill;
     $("#domain-value").textContent = pct(s.p);
@@ -408,8 +435,13 @@
       s.respondida = false;
       s.correto = null;
       s.dica = false;
+      if (state.game.vidas === 0) {
+        state.game.vidas = 3;
+        logar("Jogo", "Vidas restauradas para a próxima missão. Nenhum conteúdo foi bloqueado.");
+      }
       salvar();
       RenderDemo();
+      RenderJogo();
       return;
     }
     if (s.selecionada === null) return;
@@ -420,6 +452,23 @@
     s.n += 1;
     if (!s.correto) s.erro += 1; else s.erro = 0;
     s.respondida = true;
+
+    var g = state.game;
+    g.respondidas += 1;
+    g.porSkill[q.skill] = (g.porSkill[q.skill] || 0) + 1;
+    var ganho;
+    if (s.correto) {
+      g.acertos += 1;
+      g.combo += 1;
+      g.melhorCombo = Math.max(g.melhorCombo, g.combo);
+      ganho = 20 + (g.combo - 1) * 5;
+    } else {
+      g.combo = 0;
+      g.vidas = Math.max(0, g.vidas - 1);
+      ganho = 5;
+    }
+    g.xp += ganho;
+    logar("Jogo", "+" + ganho + " XP · " + (s.correto ? "sequência de " + g.combo : "vidas restantes: " + g.vidas) + ".");
     logar(decisao.rota, decisao.motivo + " Domínio agora " + pct(s.p) + ".");
     if (decisao.acionado) {
       aviso(decisao.padrao ? "Modelo incerto: sequência padrão e professor avisado." : "Incerteza alta: modelo robusto acionado.", "info");
@@ -431,6 +480,7 @@
     salvar();
     RenderDemo();
     RenderPainel();
+    RenderJogo();
     if (API) {
       var prefsApi = [];
       if (state.prefs.passos) prefsApi.push("passos_curtos");
@@ -449,9 +499,11 @@
       }).then(function (d) {
         logar("Backend", "Rota confirmada pela API: " + d.rota + (d.alerta ? " · " + d.alerta : ""));
         RenderDemo();
+        RenderJogo();
       }).catch(function () {
         logar("Backend", "API indisponível; decisão local mantida e registrada.");
         RenderDemo();
+        RenderJogo();
       });
     }
   }
@@ -461,9 +513,12 @@
     var s = state.session;
     if (s.respondida || s.dica) return;
     s.dica = true;
+    state.game.dicas += 1;
     logar("Dica", "Dica oferecida antes de nova tentativa.");
+    logar("Jogo", "Dica usada. Nenhuma pergunta foi pulada.");
     salvar();
     RenderDemo();
+    RenderJogo();
   }
 
   function pausaGuiada() {
@@ -475,9 +530,14 @@
     overlay.setAttribute("aria-label", "Pausa guiada");
     overlay.innerHTML = '<div class="modal-card"><h3>Pausa guiada</h3><p>Uma respiração curta antes de continuar. Sem cronômetro e sem som.</p><ol class="plain-list" style="counter-reset:p"><li>Inspire pelo nariz.</li><li>Solte o ar devagar.</li><li>Volte quando quiser.</li></ol><button type="button" class="btn btn-primary" id="fechar-pausa">Voltar à pergunta</button></div>';
     document.body.appendChild(overlay);
-    $("#fechar-pausa").addEventListener("click", function () { overlay.remove(); $("#check-btn").focus(); });
+    var alvo = $("#game-desafio") && !$("#game-desafio").hidden && $("#game-check") ? $("#game-check") : $("#check-btn");
+    $("#fechar-pausa").addEventListener("click", function () { overlay.remove(); if (alvo) alvo.focus(); });
     $("#fechar-pausa").focus();
+    state.game.pausas += 1;
     logar("Pausa", "Pausa guiada solicitada pelo estudante.");
+    logar("Jogo", "Pausa registrada. Sem relógio e sem perda de XP.");
+    salvar();
+    RenderJogo();
   }
 
   var alertas = [];
@@ -629,6 +689,170 @@
     }).join("");
   }
 
+  /* ---------------- Jogo de aprendizagem ---------------- */
+  function totalQuestoesSkill(id) {
+    return QUESTOES.filter(function (q) { return q.skill === id; }).length;
+  }
+
+  function irParaTelaJogo(nome) {
+    if (["mapa", "desafio", "recompensas", "perfil"].indexOf(nome) < 0) nome = "mapa";
+    state.game.screen = nome;
+    salvar();
+    RenderJogo();
+  }
+
+  function abrirMissao(id) {
+    var q = QUESTOES.filter(function (x) { return x.skill === id; })[0];
+    if (!q) return;
+    garantirSessao();
+    var s = state.session;
+    s.qid = q.id;
+    s.selecionada = null;
+    s.respondida = false;
+    s.correto = null;
+    s.dica = false;
+    if (state.game.vidas === 0) state.game.vidas = 3;
+    salvar();
+    RenderDemo();
+    irParaTelaJogo("desafio");
+  }
+
+  function RenderMapaJogo() {
+    var box = $("#game-map-list");
+    if (!box) return;
+    box.innerHTML = SKILLS.map(function (skill) {
+      var total = totalQuestoesSkill(skill.id);
+      var feitas = Math.min(state.game.porSkill[skill.id] || 0, total);
+      var valor = total ? Math.round(feitas / total * 100) : 0;
+      var concluida = total > 0 && feitas >= total;
+      return '<article class="mission' + (concluida ? " done" : "") + '">' +
+        '<div class="mission-top"><b>' + esc(skill.nome) + "</b><span>" + (concluida ? "Concluída" : feitas + "/" + total) + "</span></div>" +
+        "<p>" + (concluida ? "Fase fechada. Revisar também soma XP." : "Responda as questões desta fase para avançar.") + "</p>" +
+        '<div class="meter"><span style="width:' + valor + '%"></span></div>' +
+        '<div class="mission-foot"><small>' + valor + "% da fase</small>" +
+        '<button type="button" class="btn btn-primary btn-sm" data-missao="' + esc(skill.id) + '">' + (concluida ? "Revisar" : "Jogar") + "</button></div></article>";
+    }).join("");
+    $$("[data-missao]", box).forEach(function (b) {
+      b.addEventListener("click", function () { abrirMissao(b.getAttribute("data-missao")); });
+    });
+  }
+
+  function RenderDesafioJogo() {
+    var box = $("#game-question");
+    if (!box) return;
+    garantirSessao();
+    var s = state.session;
+    var q = QUESTOES.filter(function (x) { return x.id === s.qid; })[0] || QUESTOES[0];
+    var skill = SKILLS.filter(function (x) { return x.id === q.skill; })[0];
+    $("#game-skill").textContent = skill ? skill.nome : q.skill;
+    $("#game-stat-xp").textContent = state.game.xp;
+    $("#game-stat-combo").textContent = state.game.combo;
+    $("#game-stat-vidas").textContent = state.game.vidas;
+    $("#game-meter-bar").style.width = pct(s.p);
+
+    var texto = state.prefs.lingua && q.id === 7 ? "Uma pizza tem 8 partes iguais. Maria comeu 3 partes. Quantas partes ficaram?" : q.texto;
+    var letras = ["A", "B", "C"];
+    var html = "<h4>" + esc(skill ? skill.nome : q.skill) + "</h4><p>" + esc(texto) + "</p>";
+    if (state.prefs.visual) html += '<div class="q-visual" aria-hidden="true">Apoio visual ativo: a fração aparece como partes de um todo.</div>';
+    html += '<div class="game-options" role="group" aria-label="Alternativas do jogo">';
+    q.opts.forEach(function (op, i) {
+      var cls = "game-opt";
+      if (s.selecionada === i) cls += " selected";
+      if (s.respondida && i === q.right) cls += " correct";
+      if (s.respondida && s.selecionada === i && i !== q.right) cls += " wrong";
+      html += '<button type="button" class="' + cls + '" data-game-opt="' + i + '"' + (s.respondida ? " disabled" : "") + '><span>' + letras[i] + "</span>" + esc(op) + "</button>";
+    });
+    html += "</div>";
+    box.innerHTML = html;
+
+    $$("[data-game-opt]", box).forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (s.respondida) return;
+        s.selecionada = Number(b.getAttribute("data-game-opt"));
+        salvar();
+        RenderJogo();
+      });
+    });
+
+    var feedback = $("#game-feedback");
+    feedback.className = "game-feedback";
+    if (s.respondida) {
+      feedback.classList.add(s.correto ? "ok" : "no");
+      var ganho = state.logs.filter(function (l) { return l.t === "Jogo"; }).pop();
+      var detalhe = ganho ? ganho.m.replace(/\.$/, "") : "";
+      feedback.textContent = (s.correto ? "Acertou. " : "Ainda não. ") + (detalhe ? detalhe + ". " : "") + q.dica;
+    } else if (s.dica) {
+      feedback.textContent = "Dica: " + q.dica;
+    } else {
+      feedback.textContent = "Escolha uma alternativa para começar. A dica não custa uma vida.";
+    }
+
+    $("#game-check").textContent = s.respondida ? "Próxima missão" : "Confirmar resposta";
+    $("#game-check").disabled = !s.respondida && s.selecionada === null;
+    $("#game-hint").disabled = s.respondida || s.dica;
+    $("#game-next").hidden = !s.respondida;
+    $("#game-next").textContent = "Ver conquistas";
+  }
+
+  function RenderRecompensasJogo() {
+    var box = $("#game-badges");
+    if (!box) return;
+    var g = state.game;
+    var faseCompleta = SKILLS.some(function (s) { return (g.porSkill[s.id] || 0) >= totalQuestoesSkill(s.id); });
+    var selos = [
+      { n: "Primeiro passo", d: "Respondeu a primeira missão.", ok: g.respondidas >= 1 },
+      { n: "Sequência três", d: "Acertou três em sequência.", ok: g.melhorCombo >= 3 },
+      { n: "Mente curiosa", d: "Pediu dica quando precisou.", ok: g.dicas >= 1 },
+      { n: "Sem pressa", d: "Usou a pausa guiada.", ok: g.pausas >= 1 },
+      { n: "Fase concluída", d: "Fechou uma trilha de frações.", ok: faseCompleta },
+      { n: "Turma colaborativa", d: "Somou cinco acertos sem ranking.", ok: g.acertos >= 5 }
+    ];
+    var liberados = selos.filter(function (s) { return s.ok; }).length;
+    $("#game-chip-conquistas").textContent = liberados + "/" + selos.length;
+    box.innerHTML = selos.map(function (s) {
+      return '<article class="badge' + (s.ok ? " unlocked" : "") + '"><div class="badge-icon" aria-hidden="true">' + esc(s.n.slice(0, 2).toUpperCase()) + "</div><b>" + esc(s.n) + "</b><small>" + esc(s.ok ? s.d : "Ainda bloqueada: " + s.d) + "</small></article>";
+    }).join("");
+  }
+
+  function RenderPerfilJogo() {
+    var box = $("#game-prefs");
+    if (!box) return;
+    var aluno = ESTUDANTES[state.student] || ESTUDANTES[0];
+    var rotulos = {
+      ritmo: "Sem relógio", passos: "Passos curtos", lingua: "Linguagem literal",
+      baixa: "Baixa carga sensorial", voz: "Leitura em voz alta", visual: "Apoio visual"
+    };
+    $("#game-student").value = String(state.student);
+    box.innerHTML = Object.keys(rotulos).map(function (k) {
+      return '<span class="profile-chip' + (state.prefs[k] ? " on" : "") + '">' + esc(rotulos[k]) + "</span>";
+    }).join("");
+    $("#game-profile-stats").innerHTML =
+      "<div><b>" + state.game.xp + "</b><small>XP</small></div>" +
+      "<div><b>" + state.game.acertos + "</b><small>Acertos</small></div>" +
+      "<div><b>" + state.game.melhorCombo + "</b><small>Melhor sequência</small></div>";
+    box.setAttribute("aria-label", "Preferências de " + aluno.nome);
+  }
+
+  function RenderJogo() {
+    if (!$(".game-shell")) return;
+    garantirSessao();
+    var nome = state.game.screen;
+    $$(".game-tab").forEach(function (b) {
+      var ativo = b.getAttribute("data-game-screen") === nome;
+      b.classList.toggle("active", ativo);
+      b.setAttribute("aria-selected", String(ativo));
+    });
+    ["mapa", "desafio", "recompensas", "perfil"].forEach(function (n) {
+      var tela = $("#game-" + n);
+      if (tela) tela.hidden = n !== nome;
+    });
+    $("#game-xp-mapa").textContent = state.game.xp + " XP";
+    RenderMapaJogo();
+    RenderDesafioJogo();
+    RenderRecompensasJogo();
+    RenderPerfilJogo();
+  }
+
   /* ---------------- Configuração dos controles ---------------- */
   function initControles() {
     var ids = { "pref-ritmo": "ritmo", "pref-passos": "passos", "pref-lingua": "lingua", "pref-sensorial": "baixa", "pref-voz": "voz", "pref-visual": "visual" };
@@ -639,21 +863,49 @@
         state.prefs[ids[id]] = el.checked;
         salvar();
         RenderDemo();
+        RenderJogo();
       });
     });
     $("#student-select").addEventListener("change", function () {
       state.student = Number(this.value);
       novaSessao();
       RenderDemo();
+      RenderJogo();
     });
     $("#reset-demo").addEventListener("click", function () {
       novaSessao();
       RenderDemo();
+      RenderJogo();
       aviso("Sessão reiniciada.");
     });
     $("#check-btn").addEventListener("click", responder);
     $("#hint-btn").addEventListener("click", pedirDica);
     $("#pause-btn").addEventListener("click", pausaGuiada);
+
+    $$(".game-tab").forEach(function (b) {
+      b.addEventListener("click", function () { irParaTelaJogo(b.getAttribute("data-game-screen")); });
+    });
+    $$(".game-screen [data-game-screen]").forEach(function (b) {
+      b.addEventListener("click", function () { irParaTelaJogo(b.getAttribute("data-game-screen")); });
+    });
+    $("#game-check").addEventListener("click", responder);
+    $("#game-hint").addEventListener("click", pedirDica);
+    $("#game-pause").addEventListener("click", pausaGuiada);
+    $("#game-next").addEventListener("click", function () { irParaTelaJogo("recompensas"); });
+    $("#game-student").addEventListener("change", function () {
+      state.student = Number(this.value);
+      novaSessao();
+      RenderDemo();
+      RenderJogo();
+      aviso("Perfil de jogo trocado. A jornada recomeçou.");
+    });
+    $("#game-reset").addEventListener("click", function () {
+      novaSessao();
+      RenderDemo();
+      RenderJogo();
+      aviso("Jornada reiniciada.");
+    });
+
     $$(".seg").forEach(function (b) {
       b.addEventListener("click", function () {
         state.channel = b.getAttribute("data-channel");
@@ -697,6 +949,7 @@
     Array.prototype.forEach.call(document.querySelectorAll("#qa-list details"), function (d) { d.open = true; });
   });
   RenderDemo();
+  RenderJogo();
   RenderCanal();
   RenderPainel();
   RenderEvidencias();

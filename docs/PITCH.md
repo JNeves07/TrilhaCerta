@@ -22,8 +22,12 @@ Não guardamos diagnóstico nem inferimos condição. Preferências são tratada
 **Qual é o custo e o modelo de receita?**
 A demonstração roda sem serviços pagos. A receita hipotética é assinatura por escola e licenciamento por rede; o preço segue em validação com gestores.
 
+## Jogo de aprendizagem
+
+A jornada gamificada fica em quatro telas responsivas: **Mapa** (missões por habilidade), **Desafio** (pergunta, XP, sequência e vidas), **Conquistas** (selos por ações reais) e **Perfil** (foto principal, preferências reversíveis e progresso). As telas funcionam de forma independente no desktop e no celular. Não há ranking entre estudantes nem selo que represente diagnóstico.
+
 ## Print vencedor
 
 A página inicial contém quatro blocos que devem aparecer em sequência na apresentação: **Solução** (as duas camadas), **Demonstração** (produto funcionando), **Evidências** (comparação e equidade) e **Pitch** (produto e perguntas). O layout foi pensado para funcionar em tela de celular do professor e em projeção, sem perder hierarquia.
 
-O dossiê A4 está em `docs/print-vencedor.pdf`. Para gerar uma versão atualizada, abre a página publicada, rode até o Pitch e use **Imprimir dossiê vencedor**; o CSS de impressão esconde controles interativos, abre as perguntas e organiza Canvas, evidências, pitch e ética em páginas A4.
+O dossiê A4 está em `docs/print-vencedor.pdf`. Para gerar uma versão atualizada, abre a página publicada, rode até o Pitch e use **Imprimir dossiê vencedor**; o CSS de impressão esconde controles interativos e o jogo, abre as perguntas e organiza Canvas, evidências, pitch, ética e perfil com a foto principal em páginas A4.

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#05070D">
-<meta name="description" content="TrilhaCerta: tutor adaptativo inclusivo que funciona offline e por SMS, com roteamento por incerteza e avaliação de equidade. MVP apresentado no Sebrae Supernova.">
+<meta name="description" content="TrilhaCerta: tutor adaptativo inclusivo com jogo de missões, offline e por SMS, roteamento por incerteza e avaliação de equidade. MVP apresentado no Sebrae Supernova.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>TrilhaCerta — o exercício certo, no formato certo</title>
@@ -27,6 +27,7 @@
     <nav class="nav-desktop" aria-label="Navegação principal">
       <a href="#solucao">Solução</a>
       <a href="#demo">Demonstração</a>
+      <a href="#jogo">Jogo</a>
       <a href="#painel">Painel</a>
       <a href="#evidencias">Evidências</a>
       <a href="#negocio">Negócio</a>
@@ -34,7 +35,7 @@
     </nav>
     <div class="top-actions">
       <span class="status-pill"><span class="dot"></span>MVP em execução</span>
-      <a class="btn btn-primary btn-sm" href="#demo">Testar agora</a>
+      <a class="btn btn-primary btn-sm" href="#jogo">Testar agora</a>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-mobile" aria-label="Abrir menu">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
       </button>
@@ -44,6 +45,7 @@
     <a href="#inicio">Início</a>
     <a href="#solucao">Solução</a>
     <a href="#demo">Demonstração</a>
+    <a href="#jogo">Jogo de aprendizagem</a>
     <a href="#painel">Painel do professor</a>
     <a href="#evidencias">Evidências</a>
     <a href="#negocio">Modelo de negócio</a>
@@ -61,7 +63,7 @@
         <h1 id="hero-title">O exercício certo.<br>No formato certo.<br><span>E a prova de que funcionou.</span></h1>
         <p class="hero-lead">Em uma mesma sala, cada estudante aprende de um jeito. O TrilhaCerta ajusta o conteúdo e a apresentação, funciona offline e por SMS, e entrega ao professor um painel com sinais de risco e equidade — antes da prova.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" href="#demo">Abrir demonstração</a>
+          <a class="btn btn-primary btn-lg" href="#jogo">Jogar agora</a>
           <a class="btn btn-outline btn-lg" href="#evidencias">Ver as evidências</a>
         </div>
         <ul class="trust-list" aria-label="Diferenciais do produto">
@@ -215,6 +217,84 @@
     </div>
   </section>
 
+  <!-- ============================= JOGO ============================= -->
+  <section class="section" id="jogo" aria-labelledby="jogo-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Jornada gamificada</p>
+        <h2 id="jogo-title">Aprender pode parecer jogo — com propósito</h2>
+        <p>Missões, sequência, vidas e conquistas mantêm o jovem entretido. Cada tela faz uma coisa: escolher a missão, responder, ver recompensas e cuidar do perfil. Nada vira rótulo ou diagnóstico.</p>
+      </div>
+      <div class="game-shell">
+        <aside class="game-rail" role="tablist" aria-label="Telas do jogo">
+          <button type="button" class="game-tab active" data-game-screen="mapa" role="tab" aria-selected="true"><span class="game-tab-num">01</span><span><b>Mapa</b><small>Escolha a missão</small></span></button>
+          <button type="button" class="game-tab" data-game-screen="desafio" role="tab" aria-selected="false"><span class="game-tab-num">02</span><span><b>Desafio</b><small>Responda e ganhe XP</small></span></button>
+          <button type="button" class="game-tab" data-game-screen="recompensas" role="tab" aria-selected="false"><span class="game-tab-num">03</span><span><b>Conquistas</b><small>Veja seu progresso</small></span></button>
+          <button type="button" class="game-tab" data-game-screen="perfil" role="tab" aria-selected="false"><span class="game-tab-num">04</span><span><b>Perfil</b><small>Preferências e foto</small></span></button>
+        </aside>
+        <div class="game-stage">
+          <div class="game-screen" id="game-mapa" role="tabpanel" aria-label="Mapa de missões">
+            <div class="game-topline">
+              <div><h3>Mapa de missões</h3><p class="muted small">Quatro trilhas de frações. Avance no seu ritmo, sem relógio.</p></div>
+              <span class="game-chip" id="game-xp-mapa">0 XP</span>
+            </div>
+            <div class="game-map-grid" id="game-map-list"></div>
+          </div>
+
+          <div class="game-screen" id="game-desafio" role="tabpanel" aria-label="Desafio" hidden>
+            <div class="game-topline">
+              <div><h3>Desafio ativo</h3><p class="muted small" id="game-skill">Comparar frações</p></div>
+              <div class="game-stats">
+                <span class="game-stat"><b id="game-stat-xp">0</b><small>XP</small></span>
+                <span class="game-stat"><b id="game-stat-combo">0</b><small>Sequência</small></span>
+                <span class="game-stat"><b id="game-stat-vidas">3</b><small>Vidas</small></span>
+              </div>
+            </div>
+            <div class="game-meter"><span id="game-meter-bar" style="width:0%"></span></div>
+            <div class="game-question" id="game-question"></div>
+            <div class="game-feedback" id="game-feedback" aria-live="polite">Escolha uma alternativa para começar.</div>
+            <div class="game-actions">
+              <button type="button" class="btn btn-primary" id="game-check">Confirmar resposta</button>
+              <button type="button" class="btn btn-outline" id="game-hint">Pedir dica</button>
+              <button type="button" class="btn btn-quiet" id="game-pause">Pausa guiada</button>
+              <button type="button" class="btn btn-ghost" id="game-next" hidden>Próxima missão</button>
+            </div>
+            <div class="game-nav-row"><button type="button" class="btn btn-ghost btn-sm" data-game-screen="mapa">Voltar ao mapa</button></div>
+          </div>
+
+          <div class="game-screen" id="game-recompensas" role="tabpanel" aria-label="Conquistas" hidden>
+            <div class="game-topline">
+              <div><h3>Conquistas</h3><p class="muted small">Cada selo reconhece uma ação real dentro da jornada.</p></div>
+              <span class="game-chip" id="game-chip-conquistas">0/6</span>
+            </div>
+            <div class="badge-grid" id="game-badges"></div>
+            <p class="source-note">Não há ranking entre estudantes e nenhum selo representa diagnóstico. A competição é com a própria trilha.</p>
+          </div>
+
+          <div class="game-screen" id="game-perfil" role="tabpanel" aria-label="Perfil do jogador" hidden>
+            <div class="game-profile">
+              <img src="assets/img/perfil-principal.png" alt="Foto principal do perfil TrilhaCerta">
+              <div>
+                <h3>Perfil do jogador</h3>
+                <label class="field-label" for="game-student">Estudante simulado</label>
+                <select id="game-student" class="field">
+                  <option value="0">Marina · ritmo médio</option>
+                  <option value="1">Lucas · ritmo tranquilo</option>
+                  <option value="2">Bia · ritmo acelerado</option>
+                  <option value="3">Caio · com pausas frequentes</option>
+                </select>
+                <p class="field-hint">Ritmo é preferência declarada por pessoas, não conclusão sobre a criança.</p>
+                <div class="profile-chips" id="game-prefs"></div>
+                <div class="profile-stats" id="game-profile-stats"></div>
+                <button type="button" class="btn btn-outline btn-sm" id="game-reset">Reiniciar jornada</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============================= PAINEL ============================= -->
   <section class="section" id="painel" aria-labelledby="painel-title">
     <div class="wrap">
@@ -352,6 +432,27 @@
       </div>
     </div>
   </section>
+
+  <!-- ============================= PERFIL ============================= -->
+  <section class="section section-tint" id="perfil" aria-labelledby="perfil-title">
+    <div class="wrap perfil-grid">
+      <div class="perfil-media">
+        <img class="perfil-foto" src="assets/img/perfil-principal.png" alt="Foto principal da equipe TrilhaCerta">
+        <span class="perfil-legend">Sebrae Supernova · 3ª temporada</span>
+      </div>
+      <div class="perfil-copy">
+        <p class="eyebrow">Perfil da equipe</p>
+        <h2 id="perfil-title">As pessoas por trás do exercício certo</h2>
+        <p>Somos uma equipe focada em transformar uma dificuldade real da sala de aula em um produto que dá para usar, medir e melhorar. Preferimos demonstrar a prometer.</p>
+        <div class="perfil-facts">
+          <div><b>UNIFACEMA</b><span>Campus Caxias</span></div>
+          <div><b>MVP navegável</b><span>Front, API e testes</span></div>
+          <div><b>Validação</b><span>Professores, incluindo AEE</span></div>
+          <div><b>Regra de ouro</b><span>Sem diagnóstico inferido</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="footer">
@@ -362,7 +463,7 @@
     </div>
     <nav aria-label="Links do projeto">
       <a href="https://github.com/JNeves07/TrilhaCerta" target="_blank" rel="noopener">Código no GitHub</a>
-      <a href="#pitch">Roteiro de pitch</a>
+      <a href="#pitch">Apresentação</a>
       <a href="#etica">Ética e LGPD</a>
     </nav>
     <p class="footer-note">Simulações são transparentes e não substituem validação com estudantes reais.</p>
@@ -372,6 +473,7 @@
 <nav class="bottom-nav" aria-label="Navegação rápida">
   <a href="#inicio"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 11 8-7 8 7v9H4z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span>Início</span></a>
   <a href="#demo"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5" stroke="currentColor" stroke-width="1.9"/><path d="M10 18h4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>Demo</span></a>
+  <a href="#jogo"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 8h10a5 5 0 0 1 5 5v1a4 4 0 0 1-7 2.6l-.6-.6h-4.8l-.6.6A4 4 0 0 1 2 14v-1a5 5 0 0 1 5-5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M7.5 11.5v3M6 13h3m9-1.5h.01M18 15h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>Jogo</span></a>
   <a href="#painel"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V9m5 10V5m5 14v-7m5 7V8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Painel</span></a>
   <a href="#evidencias"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 18V6m0 12h16M8 15l4-5 3 3 5-7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Prova</span></a>
 </nav>

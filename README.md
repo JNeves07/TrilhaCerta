@@ -1,5 +1,7 @@
 # TrilhaCerta
 
+![Foto principal da equipe TrilhaCerta](assets/img/perfil-principal.png)
+
 Tutor adaptativo inclusivo para educação básica. MVP preparado para a 3ª temporada do Sebrae Supernova (UNIFACEMA, Campus Caxias).
 
 **Frase-guia:** o exercício certo, no formato certo — e a prova de que funcionou.
@@ -12,6 +14,8 @@ O projeto ataca um problema concreto: em uma mesma sala, estudantes têm lacunas
 2. **Como apresentar:** ritmo, passos, linguagem, carga sensorial, leitura em voz alta e apoio visual são escolhidos por professor, família ou estudante. Nunca são inferidos.
 
 Regra de ouro: o sistema **não infere, não guarda e não exibe diagnóstico**. Se ninguém tem confiança na decisão, vale a sequência padrão com alerta ao professor.
+
+A jornada de aprendizagem também é gamificada: mapa de missões, desafio, XP, sequência, vidas restauráveis, conquistas e perfil do jogador. Cada etapa tem uma tela própria e responsiva, sem ranking entre estudantes e sem selo que represente condição pessoal.
 
 ---
 
@@ -36,14 +40,15 @@ As capturas de tela do carrossel de hackathon anexadas ao projeto reforçam a ex
 
 ```
 .
-├── index.html                  # landing, demo interativa, painel, evidências, canvas e pitch
+├── index.html                  # landing, demo, jogo, painel, evidências, canvas, pitch e perfil
 ├── assets/
 │   ├── css/style.css           # sistema visual limpo e mobile-first
 │   ├── js/config.js            # endereço da API (dev, override por ?api= ou localStorage)
-│   ├── js/app.js               # motor determinístico local + integração com a API
-│   └── icons/icon-1024.png     # ícone PWA
+│   ├── js/app.js               # motor local, integração com a API e gamificação
+│   ├── icons/icon-1024.png     # ícone PWA
+│   └── img/perfil-principal.png # foto principal do perfil da equipe
 ├── manifest.webmanifest        # instalação como aplicativo
-├── sw.js                       # cache offline das telas e da demo
+├── sw.js                       # cache offline das telas, da demo, do jogo e da foto
 ├── backend/
 │   ├── app/                    # FastAPI, modelos, dados, esquemas e rotas
 │   └── tests/                  # pytest determinístico
@@ -100,7 +105,7 @@ docker compose up --build
 
 - **Interface:** GitHub Pages servindo a raiz do repositório, sem build: <https://jneves07.github.io/TrilhaCerta/>.
 - **API:** Vercel com `vercel.json` e `api/index.py`; a página conecta usando `?api=https://<seu-projeto>.vercel.app`.
-- **Prévia mobile:** `docs/preview-redmi.html` mostra a interface em 393 × 851 px, resolução típica de Redmi. Capturas em `docs/capturas/`.
+- **Prévia mobile:** `docs/preview-redmi.html` mostra a interface em 393 × 851 px, resolução típica de Redmi. Capturas do jogo e do perfil em `docs/capturas/`.
 - **Print vencedor:** `docs/print-vencedor.pdf` é o dossiê executivo em A4, gerado pelo CSS de impressão. Na página publicada, use o botão **Imprimir dossiê vencedor** na seção Pitch para gerar a versão atualizada.
 
 ### Testes
@@ -146,7 +151,7 @@ Leia `docs/VALIDACAO.md` para o plano de entrevistas, a métrica única e as ref
 
 ## Print vencedor
 
-A seção **Pitch** da página (`#pitch`) é o resumo executivo: produto em funcionamento, métrica verificável e perguntas objetivas. O **Canvas** (`#negocio`) traz os nove blocos, e **Evidências** (`#evidencias`) mostra a comparação de modelos e a diferença de domínio entre ritmos. Use o navegador em tela cheia para apresentar; o layout imprime bem em A4 paisagem.
+A seção **Pitch** da página (`#pitch`) é o resumo executivo: produto em funcionamento, métrica verificável e perguntas objetivas. O **Canvas** (`#negocio`) traz os nove blocos, **Evidências** (`#evidencias`) mostra a comparação de modelos e a diferença de domínio entre ritmos, e **Perfil** (`#perfil`) fecha o dossiê com a foto principal da equipe. Use o navegador em tela cheia para apresentar; o dossiê imprime em A4 retrato.
 
 ---
 
