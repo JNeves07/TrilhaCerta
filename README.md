@@ -96,7 +96,7 @@ docker compose up --build
 
 ### Publicação
 
-- **Interface:** GitHub Pages servindo a raiz do repositório, sem build.
+- **Interface:** GitHub Pages servindo a raiz do repositório, sem build: <https://jneves07.github.io/TrilhaCerta/>.
 - **API:** Vercel com `vercel.json` e `api/index.py`; a página conecta usando `?api=https://<seu-projeto>.vercel.app`.
 - **Prévia mobile:** `docs/preview-redmi.html` mostra a interface em 393 × 851 px, resolução típica de Redmi. Capturas em `docs/capturas/`.
 
