@@ -1,0 +1,21 @@
+{
+  "name": "TrilhaCerta — tutor adaptativo inclusivo",
+  "short_name": "TrilhaCerta",
+  "description": "Exercício certo, no formato certo. Funciona offline e por SMS, com roteamento por incerteza e equidade auditável.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F6F8F9",
+  "theme_color": "#0B2530",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "assets/icons/icon-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
