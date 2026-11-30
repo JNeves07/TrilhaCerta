@@ -689,6 +689,11 @@
   carregar();
   initNav();
   initControles();
+  var btnImprimir = document.getElementById("print-btn");
+  if (btnImprimir) btnImprimir.addEventListener("click", function () { window.print(); });
+  window.addEventListener("beforeprint", function () {
+    Array.prototype.forEach.call(document.querySelectorAll("#qa-list details"), function (d) { d.open = true; });
+  });
   RenderDemo();
   RenderCanal();
   RenderPainel();

@@ -49,3 +49,5 @@ A demonstração roda sem serviços pagos. A receita hipotética é assinatura p
 ## Print vencedor
 
 A página inicial contém quatro blocos que devem aparecer em sequência na apresentação: **Solução** (as duas camadas), **Demonstração** (produto funcionando), **Evidências** (comparação e equidade) e **Pitch** (roteiro e perguntas). O layout foi pensado para funcionar em tela de celular do professor e em projeção, sem perder hierarquia.
+
+O dossiê A4 está em `docs/print-vencedor.pdf`. Para gerar uma versão atualizada, abre a página publicada, rode até o Pitch e use **Imprimir dossiê vencedor**; o CSS de impressão esconde controles interativos, abre as perguntas ensaiadas e organiza Canvas, evidências, pitch e ética em cinco páginas.

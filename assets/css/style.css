@@ -407,3 +407,73 @@ input:focus-visible+.switch{outline:3px solid var(--focus);outline-offset:3px}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+/* ---------- Print vencedor: dossiê executivo em A4 ---------- */
+.print-trigger{margin-top:.85rem}
+@media print{
+  @page{size:A4 portrait;margin:13mm 12mm}
+  :root{--line:#C9D5DA;--muted:#4A626D;--primary:#0F6B7D}
+  html,body{background:#fff!important;color:#102C38!important;font-size:9.2pt;line-height:1.38;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding:0!important;margin:0!important}
+  .topbar,.nav-mobile,.bottom-nav,.skip-link,.toasts,.sr-live,.hero-visual,.hero-actions,
+  #demo,#painel,.print-trigger,#reset-demo,#check-btn,#hint-btn,#pause-btn,#run-sim,
+  .channel-panel,.footer{display:none!important}
+  .wrap{width:100%!important;max-width:none!important;margin:0!important}
+  .section{padding:0 0 7mm!important;background:#fff!important;border:0!important}
+  .section-tint{background:#fff!important;border:0!important}
+  .section-head{max-width:none!important;margin-bottom:3mm!important;break-after:avoid}
+  .eyebrow{font-size:7.2pt!important;margin-bottom:1.5mm!important}
+  h1{font-size:23pt!important;line-height:1.08!important;margin:0 0 3mm!important}
+  h2{font-size:14pt!important;margin:0 0 2mm!important;break-after:avoid}
+  h3{font-size:10.5pt!important;margin:0 0 1.5mm!important;break-after:avoid}
+  p{margin:0 0 2mm!important}
+  .hero{padding-top:0!important}
+  .hero-copy h1 span{color:var(--primary)!important}
+  .hero-lead{font-size:9.4pt!important;max-width:none!important}
+  .trust-list{gap:1mm 5mm;margin-top:2mm!important}
+  .trust-list li{font-size:8.2pt!important}
+  .problem-strip{background:#F2F6F7!important;color:var(--ink)!important;border:1pt solid #C9D5DA!important;border-radius:5pt!important;padding:2.5mm 3mm!important;margin-top:3mm!important;break-inside:avoid}
+  .problem-strip p b{color:#9A6410!important}
+  .problem-strip a{display:none!important}
+  .grid,.pillars,.evidence-grid,.honesty,.do-avoid,.business-foot{display:grid!important;gap:2.5mm!important}
+  .grid-2,.pillars,.honesty,.do-avoid,.business-foot{grid-template-columns:1fr 1fr!important}
+  .evidence-grid{grid-template-columns:1fr 1fr!important}
+  .ethics-grid{grid-template-columns:1fr 1fr!important;gap:2.5mm!important}
+  .canvas-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:2mm!important}
+  .card,.canvas-block,.honesty>div,.do-avoid>div{border:1pt solid #C9D5DA!important;border-radius:5pt!important;box-shadow:none!important;background:#fff!important;padding:2.5mm 3mm!important;break-inside:avoid}
+  .canvas-block{border-top:2pt solid var(--primary)!important;min-height:0!important}
+  .canvas-block h3{font-size:9pt!important;gap:1mm!important}
+  .canvas-block h3 span{width:5mm;height:5mm;border-radius:2pt;font-size:6.5pt}
+  .canvas-block li{font-size:7.6pt!important;line-height:1.3!important;padding-left:2mm!important}
+  .plain-list{gap:1mm!important}
+  .plain-list li{font-size:8.2pt!important;padding-left:3mm!important}
+  .plain-list li::before{width:4px;height:4px}
+  .chart-wrap{height:42mm;overflow:visible;break-inside:avoid}
+  .chart-caption{font-size:7.6pt!important;color:var(--muted)!important}
+  .data-table{width:100%!important;border-collapse:collapse;font-size:8pt!important;white-space:normal!important}
+  .data-table th,.data-table td{padding:1.2mm 1.5mm!important;border-bottom:.5pt solid #C9D5DA!important}
+  .table-scroll{overflow:visible!important}
+  .callout-num{font-size:18pt!important}
+  .metric-row{font-size:8pt!important;padding:1mm 0!important}
+  .roadmap{gap:1mm!important}
+  .roadmap li{font-size:8pt!important;padding-left:6mm!important}
+  .roadmap li::before{width:4mm;height:4mm;font-size:6.5pt}
+  .script-list{gap:1.5mm!important}
+  .script-list li{padding-left:12mm!important;break-inside:avoid}
+  .script-list li>span{font-size:6.8pt!important;padding:.3mm 1mm!important;border-radius:2pt!important}
+  .script-list b{font-size:8.5pt!important}
+  .script-list p{font-size:7.8pt!important;margin:0!important}
+  .accordion{gap:1mm!important}
+  .acc-item{border:.5pt solid #C9D5DA!important;border-radius:3pt!important;padding:1.2mm 2mm!important;break-inside:avoid}
+  .acc-item summary{font-size:8pt!important;font-weight:800!important;list-style:none!important}
+  .acc-item summary::-webkit-details-marker{display:none!important}
+  .acc-item summary::after{display:none!important}
+  .acc-item p{font-size:7.6pt!important;margin:1mm 0 0!important;color:var(--muted)!important}
+  .do-avoid>div{padding:2.5mm 3mm!important}
+  .do-col{background:#F2F8F5!important}
+  .avoid-col{background:#FDF4EC!important}
+  #negocio,#pitch,#etica{break-before:page}
+  #evidencias .card{break-inside:avoid}
+  a{color:var(--primary)!important;text-decoration:none!important}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:7pt;color:var(--muted)}
+}
