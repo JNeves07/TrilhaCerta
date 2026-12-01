@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05070D">
+<meta name="description" content="Login por perfil no TrilhaCerta: acesse como Aluno, Professor, Coordenador ou Administrador.">
+<title>TrilhaCerta — Entrar por Perfil</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-1024.png" type="image/png">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/portal.css">
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html" aria-label="Voltar à landing page do TrilhaCerta">
+      <span class="brand-mark" aria-hidden="true">
+        <img src="assets/img/logo-equipe.png" alt="" width="40" height="40">
+      </span>
+      <span class="brand-text">TrilhaCerta<small>Acesso por perfil</small></span>
+    </a>
+    <nav class="nav-desktop" aria-label="Navegação do portal">
+      <a href="index.html">Landing page</a>
+      <a href="jogo.html">Jogo</a>
+      <a href="painel.html">Painel de controle</a>
+      <a href="login.html" aria-current="page">Entrar</a>
+    </nav>
+    <div class="top-actions">
+      <a class="btn btn-outline btn-sm" href="jogo.html">Abrir jogo</a>
+      <a class="btn btn-primary btn-sm" href="index.html">Voltar à landing</a>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo" class="portal-main">
+  <div class="wrap">
+    <div class="portal-head">
+      <div>
+        <p class="eyebrow">Controle por perfil · sem rótulos clínicos</p>
+        <h1>Entre conforme o seu papel na escola</h1>
+        <p>Cada login libera uma perspectiva própria no painel de controle com ligação direta ao arquivo separado do jogo.</p>
+      </div>
+    </div>
+
+    <div class="sync-banner" id="login-session-box" hidden>
+      <div class="sync-banner-info">
+        <span class="role-badge ink" id="login-current-role">Sessão ativa</span>
+        <span id="login-current-name"></span>
+      </div>
+      <div class="inline-actions">
+        <a class="btn btn-primary btn-sm" href="painel.html">Abrir meu painel</a>
+        <a class="btn btn-outline btn-sm" href="jogo.html">Ir para o jogo</a>
+        <button type="button" class="btn btn-quiet btn-sm" id="login-logout-btn">Sair</button>
+      </div>
+    </div>
+
+    <div class="login-shell">
+      <section class="card" aria-labelledby="login-form-title">
+        <h2 id="login-form-title" style="font-size:1.35rem">Entrar com conta</h2>
+        <p class="muted small" style="margin-bottom:1.1rem">Use uma das contas cadastradas pelo Administrador ou escolha um acesso de demonstração ao lado.</p>
+        <form class="login-form" id="login-form">
+          <div>
+            <label class="field-label" for="login-email">E-mail institucional</label>
+            <input id="login-email" class="field" type="email" autocomplete="username" placeholder="ex.: prof.ana@escola.edu" required>
+          </div>
+          <div>
+            <label class="field-label" for="login-senha">Senha</label>
+            <input id="login-senha" class="field" type="password" autocomplete="current-password" placeholder="Senha padrão da demo: 1234" required>
+          </div>
+          <div class="form-error" id="login-error" hidden></div>
+          <button type="submit" class="btn btn-primary btn-block">Entrar e abrir painel</button>
+        </form>
+        <p class="table-note">Na demonstração estática do GitHub Pages, a autenticação ocorre localmente no navegador. Piloto real exige backend autenticado e consentimento LGPD.</p>
+      </section>
+
+      <section class="card" aria-labelledby="quick-role-title">
+        <h2 id="quick-role-title" style="font-size:1.35rem">Acesso rápido por perspectiva</h2>
+        <p class="muted small" style="margin-bottom:1rem">Clique em um perfil para entrar direto e ver o painel de controle correspondente.</p>
+        <div class="login-grid-roles" id="quick-role-grid">
+          <button type="button" class="role-card" data-quick-role="aluno">
+            <span class="role-tag">Aluno</span>
+            <b>Marina (6º ano A)</b>
+            <small>Joga as trilhas liberadas, escolhe preferências de acessibilidade e vê seu domínio pessoal.</small>
+            <small class="muted">marina@escola.edu · senha 1234</small>
+          </button>
+          <button type="button" class="role-card" data-quick-role="professor">
+            <span class="role-tag">Professor</span>
+            <b>Profa. Ana Paula</b>
+            <small>Pausa ou libera o jogo, controla trilhas, envia recados, vê alertas e aprova adaptações.</small>
+            <small class="muted">prof.ana@escola.edu · senha 1234</small>
+          </button>
+          <button type="button" class="role-card" data-quick-role="coordenador">
+            <span class="role-tag">Coordenador</span>
+            <b>Coord. Carlos Mendes</b>
+            <small>Acompanha equidade entre ritmos por turma, diretrizes AEE e limiar de incerteza.</small>
+            <small class="muted">coord.carlos@escola.edu · senha 1234</small>
+          </button>
+          <button type="button" class="role-card" data-quick-role="administrador">
+            <span class="role-tag">Administrador</span>
+            <b>Admin TrilhaCerta</b>
+            <small>Controla regras globais do jogo, banco de questões, canais, usuários, API e auditoria.</small>
+            <small class="muted">admin@trilhacerta.edu · senha 1234</small>
+          </button>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div class="sr-live" id="sr-live" role="status" aria-live="polite"></div>
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/core.js" defer></script>
+<script src="assets/js/painel.js" defer></script>
+</body>
+</html>

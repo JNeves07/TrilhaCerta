@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05070D">
+<meta name="description" content="Jogo educativo TrilhaCerta: trilhas adaptativas de frações conectadas ao painel de controle pedagógico.">
+<title>TrilhaCerta — Jogo do Estudante</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-1024.png" type="image/png">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/portal.css">
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html" aria-label="Voltar para a página inicial do TrilhaCerta">
+      <span class="brand-mark" aria-hidden="true">
+        <img src="assets/img/logo-equipe.png" alt="" width="40" height="40">
+      </span>
+      <span class="brand-text">TrilhaCerta<small>Jogo de aprendizagem</small></span>
+    </a>
+    <nav class="nav-desktop" aria-label="Navegação do aplicativo">
+      <a href="index.html">Landing page</a>
+      <a href="jogo.html" aria-current="page">Jogo</a>
+      <a href="painel.html">Painel de controle</a>
+      <a href="login.html" id="nav-login-link">Entrar</a>
+    </nav>
+    <div class="top-actions">
+      <span class="role-badge" id="jogo-user-badge">Modo visitante</span>
+      <a class="btn btn-outline btn-sm" href="painel.html" id="jogo-panel-btn">Ir ao painel</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-mobile" aria-label="Abrir menu">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="nav-mobile" id="nav-mobile" aria-label="Navegação móvel" hidden>
+    <a href="index.html">Landing page</a>
+    <a href="jogo.html" aria-current="page">Jogo</a>
+    <a href="painel.html">Painel de controle</a>
+    <a href="login.html">Entrar / Trocar perfil</a>
+  </nav>
+</header>
+
+<main id="conteudo" class="portal-main">
+  <div class="wrap">
+    <div class="portal-head">
+      <div>
+        <p class="eyebrow">Ambiente do jogo · conectado ao painel</p>
+        <h1>TrilhaCerta: Missões de Frações</h1>
+        <p id="jogo-subtitle">Missões adaptativas, dica gratuita e pausa guiada sem cronômetro. Mudanças feitas no painel refletem aqui na hora.</p>
+      </div>
+      <div class="portal-actions">
+        <a class="btn btn-outline btn-sm" href="index.html">Voltar à landing</a>
+        <a class="btn btn-primary btn-sm" href="painel.html">Abrir painel de controle</a>
+      </div>
+    </div>
+
+    <div class="sync-banner" id="jogo-sync-banner">
+      <div class="sync-banner-info">
+        <span class="status-pill"><span class="dot"></span><span id="sync-status-text">Sincronizado com o painel</span></span>
+        <span class="muted small" id="sync-meta-text">Roteamento automático · Limiar 35%</span>
+      </div>
+      <div class="inline-actions">
+        <a class="btn btn-quiet btn-sm" href="login.html" id="jogo-switch-user">Trocar login</a>
+      </div>
+    </div>
+
+    <div class="sync-banner alert" id="jogo-aviso-sala" hidden>
+      <div class="sync-banner-info">
+        <b>Recado da turma:</b>
+        <span id="jogo-aviso-texto"></span>
+      </div>
+    </div>
+
+    <div class="pause-wall" id="jogo-pausado-wall" hidden>
+      <h2>Jogo pausado pelo painel de controle</h2>
+      <p id="jogo-pausado-motivo">O professor ou administrador pausou temporariamente as atividades da turma. Assim que o painel retomar a sessão, esta tela volta automaticamente.</p>
+      <div class="inline-actions" style="justify-content:center">
+        <a class="btn btn-primary" href="painel.html">Ir para o painel</a>
+        <a class="btn btn-outline" href="index.html">Voltar à landing</a>
+      </div>
+    </div>
+
+    <div class="game-shell" id="jogo-shell">
+      <aside class="game-rail" role="tablist" aria-label="Telas do jogo">
+        <button type="button" class="game-tab active" id="tab-mapa" data-game-screen="mapa" role="tab" aria-controls="game-mapa" aria-selected="true"><span class="game-tab-num">01</span><span><b>Mapa</b><small>Trilhas liberadas</small></span></button>
+        <button type="button" class="game-tab" id="tab-desafio" data-game-screen="desafio" role="tab" aria-controls="game-desafio" aria-selected="false"><span class="game-tab-num">02</span><span><b>Desafio</b><small>Responder e ganhar XP</small></span></button>
+        <button type="button" class="game-tab" id="tab-recompensas" data-game-screen="recompensas" role="tab" aria-controls="game-recompensas" aria-selected="false"><span class="game-tab-num">03</span><span><b>Conquistas</b><small>Marcos da jornada</small></span></button>
+        <button type="button" class="game-tab" id="tab-config" data-game-screen="config" role="tab" aria-controls="game-config" aria-selected="false"><span class="game-tab-num">04</span><span><b>Acessibilidade e canal</b><small>Preferências e SMS</small></span></button>
+      </aside>
+
+      <div class="game-stage">
+        <div class="game-screen" id="game-mapa" role="tabpanel" aria-labelledby="tab-mapa">
+          <div class="game-topline">
+            <div>
+              <h3>Mapa de missões</h3>
+              <p class="muted small" id="mapa-turma-info">Trilhas controladas pelo painel pedagógico.</p>
+            </div>
+            <span class="game-chip" id="game-xp-mapa">0 XP</span>
+          </div>
+          <div class="game-map-grid" id="game-map-list"></div>
+        </div>
+
+        <div class="game-screen" id="game-desafio" role="tabpanel" aria-labelledby="tab-desafio" hidden>
+          <div class="game-topline">
+            <div>
+              <h3 id="game-skill">Comparar frações</h3>
+              <p class="muted small" id="game-student-label">Estudante: Marina · 6º ano A</p>
+            </div>
+            <div class="game-stats">
+              <span class="game-stat"><b id="game-stat-xp">0</b><small>XP</small></span>
+              <span class="game-stat"><b id="game-stat-combo">0</b><small>Sequência</small></span>
+              <span class="game-stat"><b id="game-stat-vidas">3</b><small>Vidas</small></span>
+            </div>
+          </div>
+          <div class="game-meter"><span id="game-meter-bar" style="width:0%"></span></div>
+          <div class="q-live-meta">
+            <span class="chip info" id="game-domain-chip">Domínio 62%</span>
+            <span class="chip" id="game-uncertainty-chip">Incerteza 28%</span>
+            <span class="chip" id="game-route-chip">Rota: aguardando</span>
+          </div>
+          <div class="game-question" id="game-question"></div>
+          <div class="game-feedback" id="game-feedback" aria-live="polite">Escolha uma alternativa para começar.</div>
+          <div class="game-actions">
+            <button type="button" class="btn btn-primary" id="game-check">Confirmar resposta</button>
+            <button type="button" class="btn btn-outline" id="game-hint">Pedir dica</button>
+            <button type="button" class="btn btn-quiet" id="game-pause">Pausa guiada</button>
+            <button type="button" class="btn btn-quiet" id="game-speak" hidden>Ouvir enunciado</button>
+            <button type="button" class="btn btn-ghost" id="game-next" hidden>Ver conquistas</button>
+          </div>
+          <div class="game-nav-row"><button type="button" class="btn btn-ghost btn-sm" data-game-screen="mapa">Voltar ao mapa</button></div>
+        </div>
+
+        <div class="game-screen" id="game-recompensas" role="tabpanel" aria-labelledby="tab-recompensas" hidden>
+          <div class="game-topline">
+            <div>
+              <h3>Conquistas</h3>
+              <p class="muted small">Cada selo reconhece uma ação real dentro da trilha, sem ranking entre estudantes.</p>
+            </div>
+            <span class="game-chip" id="game-chip-conquistas">0/6</span>
+          </div>
+          <div class="badge-grid" id="game-badges"></div>
+          <p class="source-note">Nenhum selo representa diagnóstico clínico ou comparação competitiva entre colegas.</p>
+        </div>
+
+        <div class="game-screen" id="game-config" role="tabpanel" aria-labelledby="tab-config" hidden>
+          <div class="game-topline">
+            <div>
+              <h3>Preferências de acessibilidade e canais</h3>
+              <p class="muted small">Escolha como o exercício aparece. Tudo pode ser desfeito a qualquer momento.</p>
+            </div>
+          </div>
+          <div class="control-grid">
+            <div class="card">
+              <h4>Estudante e apresentação</h4>
+              <div id="student-picker-wrap">
+                <label class="field-label" for="jogo-student-select">Estudante ativo</label>
+                <select id="jogo-student-select" class="field" style="margin-bottom:.8rem"></select>
+              </div>
+              <fieldset class="pref-set" id="jogo-prefs-list"></fieldset>
+              <button type="button" class="btn btn-outline btn-sm" id="jogo-reset-btn">Reiniciar jornada atual</button>
+            </div>
+            <div class="card">
+              <h4>Canal alternativo (SMS e Offline)</h4>
+              <div class="segmented" role="group" aria-label="Canal de uso" id="jogo-channel-group" style="margin-bottom:1rem">
+                <button type="button" class="seg active" data-channel="app" aria-pressed="true">App</button>
+                <button type="button" class="seg" data-channel="sms" aria-pressed="false">SMS</button>
+                <button type="button" class="seg" data-channel="offline" aria-pressed="false">Offline</button>
+              </div>
+              <div id="jogo-channel-box"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <img src="assets/img/logo-equipe.png" alt="" width="48" height="48" loading="lazy">
+      <div>
+        <b>TrilhaCerta</b>
+        <p>Aplicativo do jogo conectado ao painel de controle.</p>
+      </div>
+    </div>
+    <nav aria-label="Links rápidos">
+      <a href="index.html">Landing page</a>
+      <a href="painel.html">Painel de controle</a>
+      <a href="login.html">Login por perfil</a>
+    </nav>
+    <p class="footer-note">Sem diagnóstico inferido e sem ranking entre estudantes.</p>
+  </div>
+</footer>
+
+<div class="sr-live" id="sr-live" role="status" aria-live="polite"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/core.js" defer></script>
+<script src="assets/js/jogo.js" defer></script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js").catch(function () {});
+    });
+  }
+</script>
+</body>
+</html>

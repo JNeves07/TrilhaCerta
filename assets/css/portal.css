@@ -1,0 +1,77 @@
+/* ============================================================
+   TrilhaCerta — estilos das páginas extras (jogo, login, painel)
+   Complementa style.css mantendo paleta azul royal, branco e preto.
+   ============================================================ */
+
+.portal-main{padding:clamp(1.75rem,3.5vw,3rem) 0 4rem;min-height:calc(100vh - 160px)}
+.portal-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1.25rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.portal-head h1{font-size:clamp(1.65rem,3vw,2.35rem);margin-bottom:.3rem}
+.portal-head p{margin:0;color:var(--muted);max-width:64ch}
+.portal-actions{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center}
+
+.sync-banner{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.8rem 1.1rem;border-radius:14px;border:1px solid var(--line);background:var(--surface);margin-bottom:1.25rem;box-shadow:var(--shadow-soft)}
+.sync-banner.alert{background:var(--primary-soft);border-color:var(--primary)}
+.sync-banner.paused{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sync-banner.paused .muted{color:#C9D5F5}
+.sync-banner-info{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+
+.role-badge{display:inline-flex;align-items:center;gap:.4rem;padding:.28rem .75rem;border-radius:999px;font-size:.74rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:var(--primary-soft);color:var(--primary);border:1px solid #C6D5FF}
+.role-badge.ink{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* ---------- Apoio visual e passos no jogo ---------- */
+.q-visual-svg{display:grid;gap:.6rem;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:.85rem}
+.q-vis-row{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.q-vis-row span{min-width:44px;font-weight:800;font-size:.88rem;color:var(--ink)}
+.q-steps{list-style:none;display:grid;gap:.4rem;margin:.55rem 0 .85rem;counter-reset:passo}
+.q-steps li{position:relative;padding:.45rem .65rem .45rem 2.1rem;border-radius:10px;background:#fff;border:1px solid var(--line);font-size:.88rem;font-weight:600;counter-increment:passo}
+.q-steps li::before{content:counter(passo);position:absolute;left:.55rem;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:6px;background:var(--primary-soft);color:var(--primary);font-size:.72rem;font-weight:900;display:grid;place-items:center}
+.q-toolbar{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:.5rem}
+.q-live-meta{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.5rem 0 .9rem;font-size:.78rem;color:var(--muted)}
+
+/* ---------- Login ---------- */
+.login-shell{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:1.5rem;align-items:start}
+.login-form{display:grid;gap:.95rem}
+.login-grid-roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.role-card{display:grid;gap:.35rem;text-align:left;padding:1rem;border-radius:14px;border:1px solid var(--line);background:var(--bg);cursor:pointer;transition:border-color .16s var(--ease),transform .16s var(--ease),box-shadow .16s var(--ease)}
+.role-card:hover{border-color:var(--primary);transform:translateY(-2px);box-shadow:var(--shadow-soft)}
+.role-card b{font-size:.96rem;color:var(--ink)}
+.role-card small{font-size:.78rem;color:var(--muted);line-height:1.4}
+.role-card .role-tag{justify-self:start;font-size:.7rem;font-weight:800;color:var(--primary);background:var(--primary-soft);padding:.18rem .55rem;border-radius:999px}
+.form-error{padding:.65rem .85rem;border-radius:10px;background:var(--surface-3);border:1px solid var(--ink);color:var(--ink);font-size:.84rem;font-weight:700}
+
+/* ---------- Painel de controle por perfil ---------- */
+.panel-shell{display:grid;grid-template-columns:250px minmax(0,1fr);gap:1.25rem;align-items:start}
+.panel-rail{display:grid;gap:.5rem;position:sticky;top:88px}
+.panel-tab{display:flex;align-items:center;justify-content:space-between;gap:.6rem;width:100%;padding:.78rem .9rem;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--ink);font-weight:700;font-size:.88rem;text-align:left;transition:border-color .15s,background .15s}
+.panel-tab:hover{border-color:var(--primary)}
+.panel-tab.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.panel-tab small{font-size:.72rem;font-weight:700;opacity:.8}
+
+.panel-stage{display:grid;gap:1.25rem;min-width:0}
+.control-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
+.control-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.form-stack{display:grid;gap:.8rem}
+.form-row-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.inline-actions{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center}
+
+.approval-item{border:1px solid var(--line);border-radius:14px;padding:1rem;background:var(--bg);display:grid;gap:.55rem}
+.approval-item.approved{border-color:var(--primary);background:var(--primary-soft)}
+.audit-list{display:grid;gap:.45rem;max-height:280px;overflow:auto}
+.audit-item{display:flex;gap:.65rem;padding:.55rem .75rem;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:.8rem}
+.audit-item b{white-space:nowrap;color:var(--primary)}
+
+.range-row{display:grid;gap:.35rem}
+.range-row input[type="range"]{width:100%;accent-color:var(--primary)}
+
+.pause-wall{text-align:center;padding:3rem 1.5rem;border:2px dashed var(--line-strong);border-radius:var(--radius-lg);background:var(--surface)}
+.pause-wall h2{margin-bottom:.5rem}
+.pause-wall p{max-width:52ch;margin:0 auto 1.25rem;color:var(--muted)}
+
+@media (max-width:960px){
+  .panel-shell,.login-shell,.control-grid,.control-grid-3{grid-template-columns:minmax(0,1fr)}
+  .panel-rail{position:static;display:flex;overflow-x:auto;padding-bottom:.35rem}
+  .panel-tab{min-width:170px;flex:0 0 auto}
+}
+@media (max-width:640px){
+  .login-grid-roles,.form-row-2{grid-template-columns:1fr}
+}

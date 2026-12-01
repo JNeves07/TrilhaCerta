@@ -34,10 +34,13 @@
       <a href="#negocio">Negócio</a>
       <a href="#pitch">Apresentação</a>
       <a href="#perfil">Equipe</a>
+      <a href="jogo.html">Jogo completo</a>
+      <a href="login.html">Entrar / Painel</a>
     </nav>
     <div class="top-actions">
       <span class="status-pill"><span class="dot"></span>MVP em execução</span>
-      <a class="btn btn-primary btn-sm" href="#jogo">Testar agora</a>
+      <a class="btn btn-outline btn-sm" href="login.html">Entrar</a>
+      <a class="btn btn-primary btn-sm" href="jogo.html">Abrir jogo</a>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-mobile" aria-label="Abrir menu">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
       </button>
@@ -53,6 +56,8 @@
     <a href="#negocio">Modelo de negócio</a>
     <a href="#pitch">Apresentação</a>
     <a href="#perfil">Equipe</a>
+    <a href="jogo.html">Abrir jogo completo</a>
+    <a href="login.html">Entrar / Painel de controle</a>
   </nav>
 </header>
 
@@ -223,10 +228,13 @@
   <!-- ============================= JOGO ============================= -->
   <section class="section" id="jogo" aria-labelledby="jogo-title">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Jornada gamificada</p>
-        <h2 id="jogo-title">Aprender pode parecer jogo — com propósito</h2>
-        <p>Missões, sequência, vidas e conquistas mantêm o jovem entretido. Cada tela faz uma coisa: escolher a missão, responder, ver recompensas e cuidar do perfil. Nada vira rótulo ou diagnóstico.</p>
+      <div class="section-head section-head-split">
+        <div>
+          <p class="eyebrow">Jornada gamificada</p>
+          <h2 id="jogo-title">Aprender pode parecer jogo — com propósito</h2>
+          <p>Missões, sequência, vidas e conquistas mantêm o jovem entretido. Cada tela faz uma coisa: escolher a missão, responder, ver recompensas e cuidar do perfil. Nada vira rótulo ou diagnóstico.</p>
+        </div>
+        <a class="btn btn-primary" href="jogo.html">Abrir jogo em página separada</a>
       </div>
       <div class="game-shell">
         <aside class="game-rail" role="tablist" aria-label="Telas do jogo">
@@ -307,7 +315,10 @@
           <h2 id="painel-title">Sinais para agir antes da prova</h2>
           <p>Lista de estudantes com sinais de atenção, incerteza do modelo e configurações em uso. Sem laudo, sem rótulo, sem adivinhação.</p>
         </div>
-        <button type="button" class="btn btn-primary" id="run-sim"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Rodar simulação</button>
+        <div class="hero-actions" style="margin-bottom:0">
+          <a class="btn btn-outline" href="login.html">Entrar no painel completo</a>
+          <button type="button" class="btn btn-primary" id="run-sim"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Rodar simulação</button>
+        </div>
       </div>
       <div class="kpis" id="teacher-kpis"></div>
       <div class="teacher-grid">
@@ -472,6 +483,8 @@
       </div>
     </div>
     <nav aria-label="Links do projeto">
+      <a href="jogo.html">Jogo completo</a>
+      <a href="login.html">Login e Painel</a>
       <a href="https://github.com/JNeves07/TrilhaCerta" target="_blank" rel="noopener">Código no GitHub</a>
       <a href="#pitch">Apresentação</a>
       <a href="#etica">Ética e LGPD</a>

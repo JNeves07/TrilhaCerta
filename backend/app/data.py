@@ -295,3 +295,56 @@ CANVAS: list[dict[str, str]] = [
         ),
     },
 ]
+
+USUARIOS_DEMO: list[dict[str, object]] = [
+    {
+        "id": "u-aluno",
+        "nome": "Marina (Estudante)",
+        "email": "marina@escola.edu",
+        "senha": "1234",
+        "papel": "aluno",
+        "turma": "6º ano A",
+    },
+    {
+        "id": "u-prof",
+        "nome": "Profa. Ana Paula",
+        "email": "prof.ana@escola.edu",
+        "senha": "1234",
+        "papel": "professor",
+        "turma": "6º ano A",
+    },
+    {
+        "id": "u-coord",
+        "nome": "Coord. Carlos Mendes",
+        "email": "coord.carlos@escola.edu",
+        "senha": "1234",
+        "papel": "coordenador",
+        "turma": "Todas as turmas",
+    },
+    {
+        "id": "u-admin",
+        "nome": "Admin TrilhaCerta",
+        "email": "admin@trilhacerta.edu",
+        "senha": "1234",
+        "papel": "administrador",
+        "turma": "Rede completa",
+    },
+]
+
+CONTROLE_PADRAO: dict[str, object] = {
+    "jogo_ativo": True,
+    "aviso_sala": "",
+    "turma_ativa": "6º ano A",
+    "limiar_incerteza": 0.35,
+    "modo_roteamento": "auto",
+    "xp_base": 20,
+    "vidas_iniciais": 3,
+    "dica_gratuita": True,
+    "trilhas_ativas": {
+        "comparar": True,
+        "somar": True,
+        "simplificar": True,
+        "problemas": True,
+    },
+    "canais": {"app": True, "sms": True, "offline": True},
+}

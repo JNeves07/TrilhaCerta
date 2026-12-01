@@ -7,12 +7,13 @@ preferências de apresentação e registros de acionamento do modelo forte.
 
 from __future__ import annotations
 
+from copy import deepcopy
 from typing import Any
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, Header, HTTPException, Query
 
 from ..config import AVISO_APROVACAO, AVISO_GERAL, AVISO_SIMULACAO, settings
-from ..data import CANVAS, ESTUDANTES, PERGUNTAS
+from ..data import CANVAS, CONTROLE_PADRAO, ESTUDANTES, PERGUNTAS, USUARIOS_DEMO
 from ..models import (
     PROBABILIDADE_INICIAL,
     bkt_atualizar,
@@ -24,10 +25,15 @@ from ..schemas import (
     AlertaResponse,
     CanvasResponse,
     ComparacaoResponse,
+    ControleJogo,
+    ControleUpdateRequest,
     EquidadeEndpointResponse,
     EstudantePublico,
     GerarRequest,
     GerarResponse,
+    LoginRequest,
+    LoginResponse,
+    NovaQuestaoRequest,
     PerguntaPublica,
     Preferencias,
     RespostaRequest,
@@ -60,6 +66,8 @@ def inicializar_estado() -> dict[str, dict[str, Any]]:
 ESTADO: dict[str, dict[str, Any]] = inicializar_estado()
 ALERTAS: list[dict[str, Any]] = []
 SMS_SESSOES: dict[str, dict[str, Any]] = {}
+CONTROLE: dict[str, Any] = deepcopy(CONTROLE_PADRAO)
+QUESTOES_ATIVAS: list[dict[str, Any]] = deepcopy(PERGUNTAS)
 
 
 def resetar_estado() -> None:
@@ -68,11 +76,15 @@ def resetar_estado() -> None:
     ESTADO.update(inicializar_estado())
     ALERTAS.clear()
     SMS_SESSOES.clear()
+    CONTROLE.clear()
+    CONTROLE.update(deepcopy(CONTROLE_PADRAO))
+    QUESTOES_ATIVAS.clear()
+    QUESTOES_ATIVAS.extend(deepcopy(PERGUNTAS))
 
 
 def _buscar_pergunta(pergunta_id: str) -> dict[str, Any]:
     """Localize uma pergunta pelo identificador."""
-    for pergunta in PERGUNTAS:
+    for pergunta in QUESTOES_ATIVAS:
         if pergunta["id"] == pergunta_id:
             return pergunta
     raise HTTPException(status_code=404, detail="Pergunta não encontrada.")
@@ -140,10 +152,10 @@ def estudantes() -> list[EstudantePublico]:
 def perguntas(habilidade: str | None = Query(default=None)) -> list[PerguntaPublica]:
     """Liste perguntas aprovadas, opcionalmente filtradas por habilidade."""
     if habilidade is None:
-        return [PerguntaPublica(**pergunta) for pergunta in PERGUNTAS]
+        return [PerguntaPublica(**pergunta) for pergunta in QUESTOES_ATIVAS]
     return [
         PerguntaPublica(**pergunta)
-        for pergunta in PERGUNTAS
+        for pergunta in QUESTOES_ATIVAS
         if pergunta["habilidade"] == habilidade
     ]
 
@@ -372,3 +384,103 @@ def gerar(body: GerarRequest) -> GerarResponse:
 def canvas() -> CanvasResponse:
     """Entregue os nove blocos do Business Model Canvas do TrilhaCerta."""
     return CanvasResponse(blocos=CANVAS, total=len(CANVAS))
+
+
+@router.post("/auth/login", response_model=LoginResponse)
+def auth_login(body: LoginRequest) -> LoginResponse:
+    """Autentique um perfil de demonstração (aluno, professor, coordenador, administrador)."""
+    email = body.email.strip().casefold()
+    senha = body.senha.strip()
+    usuario = next(
+        (
+            item
+            for item in USUARIOS_DEMO
+            if str(item["email"]).casefold() == email and str(item["senha"]) == senha
+        ),
+        None,
+    )
+    if usuario is None:
+        raise HTTPException(status_code=401, detail="Credenciais inválidas.")
+    return LoginResponse(
+        id=str(usuario["id"]),
+        nome=str(usuario["nome"]),
+        email=str(usuario["email"]),
+        papel=str(usuario["papel"]),
+        turma=str(usuario["turma"]),
+    )
+
+
+@router.get("/controle", response_model=ControleJogo)
+def obter_controle() -> ControleJogo:
+    """Devolva o estado atual de controle compartilhado com o jogo."""
+    return ControleJogo(**CONTROLE)
+
+
+@router.put("/controle", response_model=ControleJogo)
+def atualizar_controle(body: ControleUpdateRequest) -> ControleJogo:
+    """Atualize regras do jogo respeitando as permissões do papel informado."""
+    papel = body.papel.strip().casefold()
+    if papel == "aluno":
+        raise HTTPException(
+            status_code=403,
+            detail="Estudantes não podem alterar regras globais do painel.",
+        )
+    if papel not in {"professor", "coordenador", "administrador"}:
+        raise HTTPException(status_code=400, detail="Papel desconhecido.")
+
+    if body.jogo_ativo is not None:
+        CONTROLE["jogo_ativo"] = body.jogo_ativo
+    if body.aviso_sala is not None:
+        CONTROLE["aviso_sala"] = body.aviso_sala.strip()
+    if body.turma_ativa is not None:
+        CONTROLE["turma_ativa"] = body.turma_ativa
+    if body.limiar_incerteza is not None:
+        CONTROLE["limiar_incerteza"] = body.limiar_incerteza
+    if body.modo_roteamento is not None:
+        if body.modo_roteamento not in {"auto", "rapido", "robusto", "padrao"}:
+            raise HTTPException(status_code=422, detail="Modo de roteamento inválido.")
+        CONTROLE["modo_roteamento"] = body.modo_roteamento
+    if body.trilhas_ativas is not None:
+        CONTROLE["trilhas_ativas"].update(body.trilhas_ativas)
+
+    campos_admin = (body.xp_base, body.vidas_iniciais, body.dica_gratuita, body.canais)
+    if any(campo is not None for campo in campos_admin) and papel not in {
+        "coordenador",
+        "administrador",
+    }:
+        raise HTTPException(
+            status_code=403,
+            detail="Apenas coordenadores ou administradores alteram regras globais.",
+        )
+
+    if body.xp_base is not None:
+        CONTROLE["xp_base"] = body.xp_base
+    if body.vidas_iniciais is not None:
+        CONTROLE["vidas_iniciais"] = body.vidas_iniciais
+    if body.dica_gratuita is not None:
+        CONTROLE["dica_gratuita"] = body.dica_gratuita
+    if body.canais is not None:
+        CONTROLE["canais"].update(body.canais)
+
+    return ControleJogo(**CONTROLE)
+
+
+@router.post("/questoes", response_model=PerguntaPublica, status_code=201)
+def criar_questao(
+    body: NovaQuestaoRequest,
+    x_perfil: str = Header(default="professor"),
+) -> PerguntaPublica:
+    """Adicione uma questão aprovada pelo painel ao banco ativo do jogo."""
+    if x_perfil.strip().casefold() == "aluno":
+        raise HTTPException(status_code=403, detail="Estudantes não publicam questões.")
+    nova = {
+        "id": f"q{len(QUESTOES_ATIVAS) + 1:02d}",
+        "habilidade": body.habilidade,
+        "dificuldade": body.dificuldade,
+        "enunciado": body.enunciado.strip(),
+        "alternativas": [alt.strip() for alt in body.alternativas],
+        "gabarito": body.gabarito,
+        "dica": body.dica.strip(),
+    }
+    QUESTOES_ATIVAS.append(nova)
+    return PerguntaPublica(**nova)

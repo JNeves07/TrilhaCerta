@@ -292,3 +292,82 @@ def test_banco_de_perguntas_e_estavel(client: TestClient) -> None:
     """A API expõe exatamente as perguntas do módulo de dados."""
     dados = client.get("/api/perguntas").json()
     assert [pergunta["id"] for pergunta in dados] == [pergunta["id"] for pergunta in PERGUNTAS]
+
+
+def test_login_por_perfil_valido_e_invalido(client: TestClient) -> None:
+    """Cada perfil de acesso autentica com papel próprio e rejeita senha errada."""
+    ok = client.post(
+        "/api/auth/login",
+        json={"email": "prof.ana@escola.edu", "senha": "1234"},
+    )
+    assert ok.status_code == 200
+    assert ok.json()["papel"] == "professor"
+
+    erro = client.post(
+        "/api/auth/login",
+        json={"email": "prof.ana@escola.edu", "senha": "errada"},
+    )
+    assert erro.status_code == 401
+
+
+def test_controle_do_jogo_respeita_permissoes(client: TestClient) -> None:
+    """Professor pausa e envia recado, aluno recebe 403 e admin ajusta regras globais."""
+    negado_aluno = client.put(
+        "/api/controle",
+        json={"papel": "aluno", "jogo_ativo": False},
+    )
+    assert negado_aluno.status_code == 403
+
+    negado_prof = client.put(
+        "/api/controle",
+        json={"papel": "professor", "xp_base": 50},
+    )
+    assert negado_prof.status_code == 403
+
+    ok_prof = client.put(
+        "/api/controle",
+        json={"papel": "professor", "jogo_ativo": False, "aviso_sala": "Pausa para revisão"},
+    )
+    assert ok_prof.status_code == 200
+    assert ok_prof.json()["jogo_ativo"] is False
+    assert ok_prof.json()["aviso_sala"] == "Pausa para revisão"
+
+    ok_admin = client.put(
+        "/api/controle",
+        json={"papel": "administrador", "xp_base": 30, "vidas_iniciais": 4},
+    )
+    assert ok_admin.status_code == 200
+    assert ok_admin.json()["xp_base"] == 30
+    assert ok_admin.json()["vidas_iniciais"] == 4
+
+
+def test_criar_questao_pelo_painel(client: TestClient) -> None:
+    """Questão publicada pelo painel aparece imediatamente em /api/perguntas."""
+    negado = client.post(
+        "/api/questoes",
+        headers={"X-Perfil": "aluno"},
+        json={
+            "habilidade": "fracoes-somar",
+            "enunciado": "Quanto é 3/5 + 1/5?",
+            "alternativas": ["4/5", "4/10", "3/10"],
+            "gabarito": 0,
+            "dica": "Some os numeradores.",
+        },
+    )
+    assert negado.status_code == 403
+
+    criada = client.post(
+        "/api/questoes",
+        headers={"X-Perfil": "professor"},
+        json={
+            "habilidade": "fracoes-somar",
+            "enunciado": "Quanto é 3/5 + 1/5?",
+            "alternativas": ["4/5", "4/10", "3/10"],
+            "gabarito": 0,
+            "dica": "Some os numeradores.",
+        },
+    )
+    assert criada.status_code == 201
+    todas = client.get("/api/perguntas").json()
+    assert len(todas) == len(PERGUNTAS) + 1
+    assert todas[-1]["enunciado"] == "Quanto é 3/5 + 1/5?"

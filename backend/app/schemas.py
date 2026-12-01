@@ -212,3 +212,62 @@ class CanvasResponse(BaseModel):
 
     blocos: list[CanvasBloco]
     total: int
+
+
+class LoginRequest(BaseModel):
+    """Credenciais de acesso por perfil na demonstração."""
+
+    email: str = Field(min_length=3)
+    senha: str = Field(min_length=1)
+
+
+class LoginResponse(BaseModel):
+    """Dados públicos da sessão autenticada, sem rótulo clínico."""
+
+    id: str
+    nome: str
+    email: str
+    papel: str
+    turma: str
+
+
+class ControleJogo(BaseModel):
+    """Parâmetros ao vivo do jogo controlados pelo painel."""
+
+    jogo_ativo: bool = True
+    aviso_sala: str = ""
+    turma_ativa: str = "6º ano A"
+    limiar_incerteza: float = Field(default=0.35, ge=0.15, le=0.65)
+    modo_roteamento: str = "auto"
+    xp_base: int = Field(default=20, ge=5, le=100)
+    vidas_iniciais: int = Field(default=3, ge=1, le=5)
+    dica_gratuita: bool = True
+    trilhas_ativas: dict[str, bool] = Field(default_factory=dict)
+    canais: dict[str, bool] = Field(default_factory=dict)
+
+
+class ControleUpdateRequest(BaseModel):
+    """Atualização parcial das regras do jogo pelo painel."""
+
+    papel: str = "professor"
+    jogo_ativo: bool | None = None
+    aviso_sala: str | None = None
+    turma_ativa: str | None = None
+    limiar_incerteza: float | None = Field(default=None, ge=0.15, le=0.65)
+    modo_roteamento: str | None = None
+    xp_base: int | None = Field(default=None, ge=5, le=100)
+    vidas_iniciais: int | None = Field(default=None, ge=1, le=5)
+    dica_gratuita: bool | None = None
+    trilhas_ativas: dict[str, bool] | None = None
+    canais: dict[str, bool] | None = None
+
+
+class NovaQuestaoRequest(BaseModel):
+    """Nova questão aprovada enviada pelo painel para o jogo."""
+
+    habilidade: str
+    enunciado: str = Field(min_length=3)
+    alternativas: list[str] = Field(min_length=3, max_length=3)
+    gabarito: int = Field(ge=0, le=2)
+    dica: str = Field(min_length=3)
+    dificuldade: float = Field(default=0.5, ge=0.1, le=0.95)
