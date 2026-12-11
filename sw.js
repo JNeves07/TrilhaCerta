@@ -1,6 +1,6 @@
 /* Service worker do TrilhaCerta — prioriza funcionamento offline,
    mas busca a versão mais recente dos arquivos quando há rede. */
-var CACHE = "trilhacerta-v5";
+var CACHE = "trilhacerta-v7";
 var ESTATICOS = [
   "./",
   "./index.html",

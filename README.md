@@ -9,18 +9,18 @@
   <a href="https://github.com/JNeves07/TrilhaCerta/actions/workflows/deploy-pages.yml"><img src="https://github.com/JNeves07/TrilhaCerta/actions/workflows/deploy-pages.yml/badge.svg" alt="Status do GitHub Pages"></a>
 </p>
 
-<p align="center"><strong>O exercício certo, no formato certo — e a prova de que funcionou.</strong></p>
+<p align="center"><strong>O exercício certo, no formato certo, com evidência do que funcionou.</strong></p>
 
 <p align="center">
   <a href="https://jneves07.github.io/TrilhaCerta/">Site</a> ·
+  <a href="https://jneves07.github.io/TrilhaCerta/#demo">Demonstração</a> ·
   <a href="https://jneves07.github.io/TrilhaCerta/#jogo">Jogo</a> ·
   <a href="https://jneves07.github.io/TrilhaCerta/#painel">Painel</a> ·
-  <a href="https://jneves07.github.io/TrilhaCerta/#perfil">Equipe</a> ·
-  <a href="https://jneves07.github.io/TrilhaCerta/docs/print-vencedor.pdf">Dossiê A4</a> ·
+  <a href="https://jneves07.github.io/TrilhaCerta/#negocio">Para escolas</a> ·
   <a href="https://github.com/JNeves07/TrilhaCerta">Repositório</a>
 </p>
 
-Tutor adaptativo inclusivo para educação básica. MVP da equipe TrilhaCerta (UNIFACEMA, Campus Caxias) preparado para a 3ª temporada do Sebrae Supernova.
+Tutor adaptativo inclusivo para a educação básica. O TrilhaCerta ajusta o conteúdo e a apresentação para cada estudante, funciona offline e por SMS e entrega ao professor sinais de risco e equidade antes da prova.
 
 O projeto investiga uma situação concreta: em uma mesma turma, estudantes têm lacunas diferentes e o professor só percebe quem ficou para trás na prova. O TrilhaCerta separa duas decisões que normalmente vêm juntas:
 
@@ -58,19 +58,19 @@ O projeto investiga uma situação concreta: em uma mesma turma, estudantes têm
 
 | Camada | O que existe hoje | Onde ver |
 | --- | --- | --- |
-| Site | Landing, solução, demonstração, painel, evidências, Canvas, pitch, ética e perfil | [Página inicial](https://jneves07.github.io/TrilhaCerta/) |
+| Site | Landing, solução, demonstração, painel, evidências, implantação, perguntas e perfil | [Página inicial](https://jneves07.github.io/TrilhaCerta/) |
 | Demonstração | Preferências reversíveis, respostas, atualização de domínio, log de roteamento e próxima pergunta | [Demonstração](https://jneves07.github.io/TrilhaCerta/#demo) |
 | Jogo | Mapa de missões, desafio com XP/sequência/vidas, conquistas e perfil do jogador | [Jogo](https://jneves07.github.io/TrilhaCerta/#jogo) |
 | Professor | Sinais para agir antes da prova, incerteza média, diferença de ritmo e alertas | [Painel](https://jneves07.github.io/TrilhaCerta/#painel) |
 | Evidências | Comparação entre modelos, equidade por ritmo e aviso de simulação | [Evidências](https://jneves07.github.io/TrilhaCerta/#evidencias) |
-| Negócio | Nove blocos do Canvas, com preço e mercado em aberto | [Canvas](https://jneves07.github.io/TrilhaCerta/#negocio) |
-| Apresentação | Produto, métrica verificável e perguntas objetivas | [Pitch](https://jneves07.github.io/TrilhaCerta/#pitch) |
+| Para escolas | Escopo do piloto, preparação, uso em sala e critérios de expansão | [Implantação](https://jneves07.github.io/TrilhaCerta/#negocio) |
+| Dúvidas | Uso em sala, dados de estudantes e limites do modelo | [Perguntas](https://jneves07.github.io/TrilhaCerta/#pitch) |
 | Offline | PWA instalável, cache das telas e fila de ações sem rede | `manifest.webmanifest`, `sw.js` |
 | Canal alternativo | Conversa determinística por SMS | `POST /api/sms` |
 
 A gamificação usa quatro telas responsivas e independentes. XP, sequência, vidas restauráveis e seis conquistas registram engajamento na demonstração: não são evidência de aprendizagem, não geram diagnóstico e não criam ranking entre estudantes.
 
-O front-end usa animações discretas e progressivas: barra de leitura, seção ativa, revelação de blocos, leve flutuação do protótipo e destaque ao ganhar XP. Tudo é desligado por `prefers-reduced-motion` ou pela preferência **Baixa carga sensorial**, e não aparece no dossiê impresso.
+O front-end usa animações discretas e progressivas: barra de leitura, seção ativa, revelação de blocos, leve flutuação do protótipo e destaque ao ganhar XP. Tudo é desligado por `prefers-reduced-motion` ou pela preferência **Baixa carga sensorial**.
 
 <a id="experimente-em-60-segundos"></a>
 
@@ -81,7 +81,7 @@ O front-end usa animações discretas e progressivas: barra de leitura, seção 
 3. Responda às perguntas e observe o domínio, o log de acionamento do modelo e a próxima habilidade.
 4. Abra o [jogo](https://jneves07.github.io/TrilhaCerta/#jogo): selecione uma missão no **Mapa**, ganhe XP no **Desafio**, veja as **Conquistas** e ajuste suas preferências no **Perfil**.
 5. No [painel](https://jneves07.github.io/TrilhaCerta/#painel), confira os sinais de atenção e a diferença de domínio entre ritmos.
-6. Para apresentar, use o botão **Imprimir dossiê vencedor** na seção [Pitch](https://jneves07.github.io/TrilhaCerta/#pitch) ou baixe o [PDF pronto](https://jneves07.github.io/TrilhaCerta/docs/print-vencedor.pdf).
+6. Na seção [Para escolas](https://jneves07.github.io/TrilhaCerta/#negocio), veja o escopo do piloto e as condições para começar. As dúvidas mais comuns estão em [Perguntas](https://jneves07.github.io/TrilhaCerta/#pitch).
 
 Para ver a interface em 393 × 851 px, abra `docs/preview-redmi.html`. As capturas das telas estão em `docs/capturas/`.
 
@@ -155,12 +155,10 @@ python -c "import json; [json.load(open(p, encoding='utf-8')) for p in ('manifes
 
 Estado atual da publicação:
 
-- 48 testes determinísticos aprovados.
+- 51 testes determinísticos aprovados.
 - Ruff limpo; JavaScript e JSON válidos.
-- Lighthouse: acessibilidade 100, boas práticas 100, SEO 100.
-- Sem transbordo horizontal em 393 × 851 px.
+- Sem transbordo horizontal em 1440 px e em 390 px.
 - Sem erros no console no desktop e no celular.
-- CI e GitHub Pages concluídos com sucesso no commit publicado.
 
 A métrica acompanhada é a **diferença de domínio entre ritmos** em pontos percentuais, com meta de desenho abaixo de 10 p.p. Ela vem de simulação determinística e não é apresentada como resultado com estudantes reais. O plano de validação está em `docs/VALIDACAO.md`.
 
@@ -175,28 +173,25 @@ flowchart LR
   B -- "sim" --> D["FastAPI /api"]
   C --> E["Demo, jogo e painel"]
   D --> E
-  E --> F["Evidências e dossiê A4"]
+  E --> F["Evidências e painel do professor"]
 ```
 
 ```text
 .
-├── index.html                  # landing, demo, jogo, painel, evidências, canvas, pitch e perfil
+├── index.html                  # landing, demo, jogo, painel, evidências, implantação e perguntas
 ├── assets/
-│   ├── css/style.css           # sistema visual mobile-first e CSS de impressão
+│   ├── css/style.css           # sistema visual mobile-first
 │   ├── js/config.js            # endereço opcional da API (?api= ou localStorage)
 │   ├── js/app.js               # motor local, API, gamificação e animações
 │   ├── icons/icon-1024.png     # ícone PWA e favicon com a logo da equipe
 │   └── img/                    # logo oficial e foto principal da equipe
 ├── manifest.webmanifest        # instalação como aplicativo
-├── sw.js                       # cache offline (trilhacerta-v4)
+├── sw.js                       # cache offline (trilhacerta-v7)
 ├── backend/
 │   ├── app/                    # FastAPI, modelos, dados, esquemas e rotas
 │   └── tests/                  # pytest determinístico
 ├── docs/
-│   ├── CANVAS.md               # nove blocos do modelo de negócio
-│   ├── PITCH.md                # apresentação e jogo
 │   ├── VALIDACAO.md            # métrica, entrevistas, ética e referências
-│   ├── print-vencedor.pdf      # dossiê A4 com a logo e a equipe
 │   ├── preview-redmi.html      # prévia em 393 × 851 px
 │   └── capturas/               # imagens desktop e Redmi
 ├── api/index.py                # entrada serverless da API na Vercel
@@ -230,14 +225,11 @@ A API é opcional. Todas as rotas respondem em português e usam dados sintétic
 
 ## Documentação
 
-- [Apresentação e jogo](docs/PITCH.md)
-- [Business Model Canvas](docs/CANVAS.md)
 - [Validação, ética e referências](docs/VALIDACAO.md)
-- [Dossiê vencedor em A4](docs/print-vencedor.pdf)
 - [Prévia mobile 393 × 851 px](docs/preview-redmi.html)
 - [Capturas de tela](docs/capturas/)
 
-O [benchmark das duas primeiras temporadas](docs/VALIDACAO.md#benchmark-dos-vencedores-slides-oficiais-do-sebrae) resume o padrão observado nas equipes vencedoras e explica as escolhas de produto.
+O histórico de ideação e o canvas de negócio originais continuam em `docs/CANVAS.md` e `docs/PITCH.md`, sem uso na comunicação atual do produto.
 
 <a id="solucao-de-problemas"></a>
 
@@ -248,7 +240,7 @@ O [benchmark das duas primeiras temporadas](docs/VALIDACAO.md#benchmark-dos-venc
 | Erro de conexão com a API | A página usa o motor local por padrão. Remova o endereço salvo com `localStorage.removeItem("tc-api")` e recarregue. |
 | Conteúdo antigo após uma publicação | O service worker prioriza rede, mas o navegador pode manter cache. Recarregue com `Ctrl+F5`. |
 | Cache persistente do aplicativo | No console: `navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister()))`. |
-| Dossiê desatualizado | Abra a página publicada, vá até **Pitch** e use **Imprimir dossiê vencedor**. |
+| Conteúdo desatualizado | Recarregue com `Ctrl+F5`; o service worker prioriza rede e atualiza o cache na próxima visita. |
 | Animações incômodas | Ative **Baixa carga sensorial** no painel de preferências ou habilite `prefers-reduced-motion` no sistema. |
 | Menu em tela pequena | Use a navegação inferior fixa ou o botão de menu no topo. |
 
@@ -259,7 +251,7 @@ O [benchmark das duas primeiras temporadas](docs/VALIDACAO.md#benchmark-dos-venc
 - **Interface:** GitHub Pages servindo a raiz do repositório, sem build, pelo workflow `.github/workflows/deploy-pages.yml` — <https://jneves07.github.io/TrilhaCerta/>.
 - **CI:** `.github/workflows/ci.yml` — lint, testes, JavaScript e JSON.
 - **API:** Vercel com `vercel.json` e `api/index.py`. Conecte com `?api=https://<seu-projeto>.vercel.app`.
-- **Atualização visual:** ao trocar logos ou folhas de estilo, incremente `CACHE` em `sw.js` e regenere `docs/print-vencedor.pdf`.
+- **Atualização visual:** ao trocar logos ou folhas de estilo, incremente `CACHE` em `sw.js`.
 
 <a id="etica-e-limites"></a>
 
@@ -277,4 +269,4 @@ O [benchmark das duas primeiras temporadas](docs/VALIDACAO.md#benchmark-dos-venc
 
 ## Licença
 
-Código aberto para a comunidade Supernova. Os dados de estudantes são sintéticos e não identificáveis.
+Código aberto para escolas e equipes de educação. Os dados de estudantes são sintéticos e não identificáveis.

@@ -174,8 +174,9 @@ img,svg{display:block;max-width:100%}
 
 /* ---------- Solução ---------- */
 .layer-card{position:relative;overflow:hidden;border-top:3px solid var(--primary)}
-.layer-num{position:absolute;right:1.2rem;top:.6rem;font-size:3.4rem;font-weight:800;color:var(--surface-3);letter-spacing:-.06em;line-height:1}
+.layer-num{position:absolute;right:1.2rem;top:1.15rem;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--primary-soft);color:var(--primary);font-size:.92rem;font-weight:800;letter-spacing:0;line-height:1}
 .layer-card h3,.layer-card p,.layer-card ul{position:relative}
+.layer-card h3{padding-right:3.1rem}
 .pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:1.25rem}
 .pillar h3{margin-top:.9rem}
 .pillar p{font-size:.92rem;color:var(--muted);margin-bottom:0}
@@ -294,10 +295,11 @@ input:focus-visible+.switch{outline:3px solid var(--focus);outline-offset:3px}
 .honesty h3{font-size:1.05rem}
 
 /* ---------- Canvas ---------- */
-.canvas-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.canvas-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
 .canvas-block{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.2rem;box-shadow:var(--shadow-soft);border-top:3px solid var(--primary)}
-.canvas-block:nth-child(3n+2){border-top-color:var(--ink)}
-.canvas-block:nth-child(3n+3){border-top-color:#3B4A66}
+.canvas-block:nth-child(2){border-top-color:var(--ink)}
+.canvas-block:nth-child(3){border-top-color:#3B4A66}
+.canvas-block:nth-child(4){border-top-color:#6C8CFF}
 .canvas-block h3{font-size:.98rem;display:flex;gap:.6rem;align-items:center;margin-bottom:.65rem}
 .canvas-block h3 span{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--surface-2);font-size:.72rem;color:var(--muted);flex:0 0 auto}
 .canvas-block ul{list-style:none;display:grid;gap:.35rem}
@@ -548,7 +550,7 @@ input:focus-visible+.switch{outline:3px solid var(--focus);outline-offset:3px}
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 
-/* ---------- Print vencedor: dossiê executivo em A4 ---------- */
+/* ---------- Impressão: visão executiva em A4 ---------- */
 .print-trigger{margin-top:.85rem}
 @media print{
   @page{size:A4 portrait;margin:13mm 12mm}
@@ -582,7 +584,7 @@ input:focus-visible+.switch{outline:3px solid var(--focus);outline-offset:3px}
   .grid-2,.pillars,.honesty,.do-avoid,.business-foot{grid-template-columns:1fr 1fr!important}
   .evidence-grid{grid-template-columns:1fr 1fr!important}
   .ethics-grid{grid-template-columns:1fr 1fr!important;gap:2.5mm!important}
-  .canvas-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:2mm!important}
+  .canvas-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:2mm!important}
   .card,.canvas-block,.honesty>div,.do-avoid>div{border:1pt solid #C9D5DA!important;border-radius:5pt!important;box-shadow:none!important;background:#fff!important;padding:2.5mm 3mm!important;break-inside:avoid}
   .canvas-block{border-top:2pt solid var(--primary)!important;min-height:0!important}
   .canvas-block h3{font-size:9pt!important;gap:1mm!important}

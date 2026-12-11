@@ -57,24 +57,19 @@
   ];
 
   var CANVAS = [
-    { n: 1, t: "Parceiros-chave", itens: ["Escolas públicas e privadas", "Secretarias municipais e estaduais", "Professores de AEE", "Instituições de ensino e pesquisa", "Sebrae e UNIFACEMA"] },
-    { n: 2, t: "Atividades-chave", itens: ["Desenvolvimento e manutenção", "Aprimoramento dos modelos", "Curadoria de exercícios acessíveis", "Testes de acessibilidade", "Capacitação e suporte"] },
-    { n: 3, t: "Recursos-chave", itens: ["App do estudante", "Painel do professor", "Modelo com roteamento por incerteza", "Banco de questões aprovadas", "Equipe de desenvolvimento"] },
-    { n: 4, t: "Proposta de valor", itens: ["Exercício certo, no formato certo", "Inclusão sem rotular", "Professor vê o risco antes da prova", "Offline e SMS", "Equidade auditável"] },
-    { n: 5, t: "Relacionamento", itens: ["Suporte ao professor", "Treinamento de uso", "Acompanhamento da implantação", "Coleta de feedback", "Atualizações contínuas"] },
-    { n: 6, t: "Canais", itens: ["Parcerias com escolas e secretarias", "Contato direto com gestores", "Profissionais de AEE", "Demonstração online", "Eventos de educação"] },
-    { n: 7, t: "Segmentos", itens: ["Escolas públicas e privadas", "Redes municipais e estaduais", "Cursinhos e reforço escolar", "Educação inclusiva"] },
-    { n: 8, t: "Estrutura de custos", itens: ["Desenvolvimento e manutenção", "Hospedagem", "Pesquisa dos modelos", "Suporte e capacitação", "Testes e prospecção"] },
-    { n: 9, t: "Fontes de renda", itens: ["Assinatura por escola", "Licenciamento para redes", "Pacotes de implantação", "Formação de professores"] }
+    { n: 1, t: "Escopo", itens: ["Uma turma e uma disciplina no início", "Habilidade definida com a coordenação", "Uma tarefa por vez, sem relógio", "Preferências reversíveis de apresentação"] },
+    { n: 2, t: "Preparação", itens: ["Conversa com professores e AEE", "Configuração de ritmo, passos e linguagem", "Teste do modo offline e do canal SMS", "Formação curta para a equipe"] },
+    { n: 3, t: "Uso em sala", itens: ["Estudante responde e recebe feedback imediato", "Dica e pausa entram quando fazem sentido", "Professor acompanha domínio e incerteza", "Casos incertos viram alerta, não rótulo"] },
+    { n: 4, t: "Revisão", itens: ["Leitura de domínio por ritmo", "Comparação entre estratégias na simulação", "Ajuste da sequência com o professor", "Decisão de expansão com base no piloto"] }
   ];
 
   var QA = [
-    { q: "Por que este problema?", a: "Porque em uma mesma sala existem lacunas diferentes e o professor só percebe quem ficou para trás na prova. Entrevistamos 3 a 5 professores, incluindo um de AEE, antes de qualquer piloto." },
-    { q: "O que torna isso diferente de outros tutores?", a: "Duas coisas verificáveis: a apresentação muda por escolha de pessoas, nunca por diagnóstico inferido; e o sistema mede equidade entre ritmos, com alerta quando o modelo não tem confiança." },
-    { q: "O que está realmente construído?", a: "Simulação BKT determinística, roteamento por incerteza, painel do professor, fluxo SMS, modo offline, gerador de versões acessíveis com aprovação humana e API FastAPI com testes." },
-    { q: "E se uma API falhar?", a: "A página tem um motor local determinístico que assume a operação sem rede. No backend, a decisão incerta cai na sequência padrão e gera alerta em vez de errar sozinha." },
-    { q: "Como vocês protegem os dados?", a: "Não guardamos diagnóstico, nem inferimos condição. Preferências são tratadas como dados sensíveis, o piloto com menores depende de consentimento dos responsáveis e de aprovação ética." },
-    { q: "Qual é o custo e o modelo de receita?", a: "A arquitetura roda sem serviços pagos na demonstração. A receita hipotética é assinatura por escola e licenciamento por rede; preço segue em validação com gestores." }
+    { q: "Como o TrilhaCerta entra na rotina da escola?", a: "Começa com uma turma e uma disciplina. O estudante usa uma tarefa por vez, por 10 a 20 minutos, no aparelho ou por SMS. O professor acompanha os sinais no painel e decide quando retomar o conteúdo." },
+    { q: "O que o professor vê no painel?", a: "Domínio por habilidade, incerteza do modelo, estudantes que pedem atenção e as configurações de apresentação em uso. Não há laudo, diagnóstico ou característica pessoal na tela." },
+    { q: "O que muda para o estudante?", a: "Ritmo, tamanho dos passos, linguagem, carga sensorial, leitura em voz alta e apoio visual podem ser ajustados. Tudo é escolhido por pessoas e pode ser desfeito. O gabarito e a habilidade não mudam." },
+    { q: "Funciona sem internet?", a: "Sim. O motor de decisão roda no navegador e as respostas ficam em fila local até a conexão voltar. O canal SMS atende quem não tem aplicativo ou dados móveis." },
+    { q: "Como os dados dos estudantes são tratados?", a: "O sistema não infere, não guarda e não exibe diagnóstico. Preferências de apresentação são tratadas como dados sensíveis pela LGPD. Piloto com menores exige consentimento dos responsáveis e aprovação ética." },
+    { q: "O modelo já foi validado com estudantes?", a: "Ainda não. Os números desta página vêm de simulação determinística. O próximo passo é um piloto com professores, incluindo AEE, dentro dos limites éticos. Não declaramos ganho de aprendizagem antes de medir." }
   ];
 
   /* ---------------- Estado ---------------- */
@@ -335,7 +330,7 @@
       a.addEventListener("click", function () { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-label", "Abrir menu"); });
     });
 
-    var secs = ["inicio", "demo", "jogo", "painel", "evidencias", "perfil"];
+    var secs = ["inicio", "demo", "jogo", "painel", "evidencias", "negocio", "pitch", "perfil"];
     marcarNavegacao("inicio");
     if ("IntersectionObserver" in window) {
       var obs = new IntersectionObserver(function (entries) {
@@ -660,7 +655,7 @@
 
   /* ---------------- Painel do professor ---------------- */
   function RenderPainel() {
-    if (!$("#teacher-rows")) return;
+    if (!$("#teacher-rows") || !$("#teacher-kpis") || !$("#teacher-updated") || !$("#alert-list") || !$("#alert-count")) return;
     var alunos = ESTUDANTES.map(function (a) {
       var inc = incerteza(a.p, a.n);
       var acertos = clamp(a.p + (a.ritmo === "acelerado" ? 0.05 : a.ritmo === "tranquilo" ? -0.04 : 0), 0, 1);
@@ -718,6 +713,7 @@
 
   /* ---------------- Evidências ---------------- */
   function RenderEvidencias() {
+    if (!$("#comparison-rows") || !$("#equity-num") || !$("#chart-caption")) return;
     if (!state.simulacao) state.simulacao = simular(20261130, 14);
     var sim = state.simulacao;
     $("#comparison-rows").innerHTML = sim.estrategias.map(function (e) {
@@ -754,15 +750,19 @@
     svg.innerHTML = s;
   }
 
-  /* ---------------- Canvas e pitch ---------------- */
+  /* ---------------- Implantação e perguntas ---------------- */
   function RenderCanvas() {
-    $("#canvas-grid").innerHTML = CANVAS.map(function (b) {
+    var box = $("#canvas-grid");
+    if (!box) return;
+    box.innerHTML = CANVAS.map(function (b) {
       return '<article class="canvas-block"><h3><span>' + b.n + "</span>" + esc(b.t) + '</h3><ul>' + b.itens.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</ul></article>";
     }).join("");
   }
 
   function RenderQA() {
-    $("#qa-list").innerHTML = QA.map(function (x, i) {
+    var box = $("#qa-list");
+    if (!box) return;
+    box.innerHTML = QA.map(function (x, i) {
       return '<details class="acc-item"' + (i === 0 ? " open" : "") + "><summary>" + esc(x.q) + "</summary><p>" + esc(x.a) + "</p></details>";
     }).join("");
   }

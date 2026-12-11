@@ -48,6 +48,8 @@
 .panel-tab small{font-size:.72rem;font-weight:700;opacity:.8}
 
 .panel-stage{display:grid;gap:1.25rem;min-width:0}
+.panel-stage>*{min-width:0;max-width:100%}
+.panel-stage .table-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .control-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
 .control-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
 .form-stack{display:grid;gap:.8rem}
@@ -74,4 +76,7 @@
 }
 @media (max-width:640px){
   .login-grid-roles,.form-row-2{grid-template-columns:1fr}
+  .top-actions .role-badge,#panel-open-game{display:none}
+  .panel-tab{width:auto}
+  .panel-tab small{display:none}
 }
