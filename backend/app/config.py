@@ -43,6 +43,11 @@ class Settings:
     LEARN: float = _real("LEARN", 0.25)
     SEMEDE_PADRAO: int = _inteiro("SEMEDE_PADRAO", 42)
     META_EQUIDADE_PP: float = _real("META_EQUIDADE_PP", 10.0)
+    STRIPE_SECRET_KEY: str = _texto("STRIPE_SECRET_KEY", "")
+    STRIPE_WEBHOOK_SECRET: str = _texto("STRIPE_WEBHOOK_SECRET", "")
+    PLANO_GRATUITO_MAX_ALUNOS: int = _inteiro("PLANO_GRATUITO_MAX_ALUNOS", 10)
+    PLANO_PROFESSOR_MAX_ALUNOS: int = _inteiro("PLANO_PROFESSOR_MAX_ALUNOS", 50)
+    PLANO_ESCOLA_MAX_ALUNOS: int = _inteiro("PLANO_ESCOLA_MAX_ALUNOS", 500)
 
     @property
     def meta_equidade_texto(self) -> str:

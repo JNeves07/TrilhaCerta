@@ -10,8 +10,9 @@ from __future__ import annotations
 from copy import deepcopy
 from typing import Any
 
-from fastapi import APIRouter, Header, HTTPException, Query
+from fastapi import APIRouter, Header, HTTPException, Query, Depends
 
+from .. import db
 from ..config import AVISO_APROVACAO, AVISO_GERAL, AVISO_SIMULACAO, settings
 from ..data import CANVAS, CONTROLE_PADRAO, ESTUDANTES, PERGUNTAS, USUARIOS_DEMO
 from ..models import (
@@ -44,6 +45,7 @@ from ..schemas import (
     SmsResponse,
     VersaoAcessivel,
 )
+from ..security import obter_usuario_atual
 
 router = APIRouter(tags=["TrilhaCerta"])
 
@@ -161,8 +163,27 @@ def perguntas(habilidade: str | None = Query(default=None)) -> list[PerguntaPubl
 
 
 @router.post("/resposta", response_model=RespostaResponse)
-def resposta(body: RespostaRequest) -> RespostaResponse:
+def resposta(
+    body: RespostaRequest,
+    usuario: dict | None = Depends(obter_usuario_atual),
+) -> RespostaResponse:
     """Registre uma resposta, roteie e devolva a próxima pergunta sugerida."""
+    # Controle de quota: somente usuários autenticados contam para o limite mensal.
+    if usuario is not None:
+        plano = usuario.get("plano", "gratuito")
+        limite_map = {
+            "gratuito": settings.PLANO_GRATUITO_MAX_ALUNOS,
+            "professor": settings.PLANO_PROFESSOR_MAX_ALUNOS,
+            "escola": settings.PLANO_ESCOLA_MAX_ALUNOS,
+        }
+        uso = db.obter_uso_mes(usuario["sub"])
+        if int(uso.get("respostas", 0)) >= 1000:  # placeholder: limite de respostas/mês por plano
+            raise HTTPException(
+                status_code=403,
+                detail="Limite mensal de respostas atingido. Faça upgrade do plano.",
+            )
+        db.registrar_uso(usuario["sub"], respostas=1)
+
     estado_estudante = ESTADO.get(body.estudante_id)
     if estado_estudante is None:
         raise HTTPException(status_code=404, detail="Estudante não encontrado.")

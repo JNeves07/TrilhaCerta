@@ -5,8 +5,9 @@ from __future__ import annotations
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from . import db
 from .config import settings
-from .routers.api import router
+from .routers import api, auth, paywall, professor
 
 
 def criar_app() -> FastAPI:
@@ -26,7 +27,11 @@ def criar_app() -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
-    aplicacao.include_router(router, prefix="/api")
+    db.init_db()
+    aplicacao.include_router(api.router, prefix="/api")
+    aplicacao.include_router(auth.router, prefix="/api/auth")
+    aplicacao.include_router(paywall.router, prefix="/api/paywall")
+    aplicacao.include_router(professor.router, prefix="/api/professor")
 
     @aplicacao.get("/healthz", include_in_schema=False)
     def healthz() -> dict[str, object]:

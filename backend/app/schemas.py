@@ -7,6 +7,63 @@ from pydantic import BaseModel, Field, field_validator
 from .config import AVISO_APROVACAO, AVISO_GERAL, AVISO_SIMULACAO, MODELO_ATIVO
 
 
+# --- Autenticação de usuários (Sprint 1: paywall) ---
+
+class CadastroIn(BaseModel):
+    """Cadastro de novo usuário (professor, coordenador ou administrador)."""
+
+    email: str = Field(min_length=3, max_length=254)
+    senha: str = Field(min_length=6, max_length=128)
+    nome: str = Field(min_length=1, max_length=200)
+    papel: str = Field(default="professor", pattern="^(professor|coordenador|administrador)$")
+
+
+class LoginIn(BaseModel):
+    """Login de usuário."""
+
+    email: str = Field(min_length=3, max_length=254)
+    senha: str = Field(min_length=1, max_length=128)
+
+
+class TokenOut(BaseModel):
+    """Token de acesso retornado após login/cadastro."""
+
+    access_token: str
+    token_type: str = "bearer"
+    usuario_id: str
+    email: str
+    nome: str
+    papel: str
+    plano: str
+
+
+class MeOut(BaseModel):
+    """Perfil do usuário autenticado com quotas restantes."""
+
+    id: str
+    email: str
+    nome: str
+    papel: str
+    plano: str
+    alunos_ativos: int
+    respostas_mes: int
+    limite_alunos: int
+
+
+# --- Pagamento (Stripe) ---
+
+class CheckoutIn(BaseModel):
+    """Solicitação de checkout no Stripe."""
+
+    plano: str = Field(min_length=1, max_length=50)
+
+
+class CheckoutOut(BaseModel):
+    """URL de checkout do Stripe."""
+
+    url: str
+
+
 class Preferencias(BaseModel):
     """Preferências de apresentação escolhidas por pessoas, sem rótulos clínicos."""
 
